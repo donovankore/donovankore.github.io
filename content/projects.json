@@ -3,153 +3,848 @@
     "slug": "consumer-financial-stress",
     "repository": "donovankore/consumer-financial-stress-monitor",
     "sourceRef": "b5d0ad206451d09264fb4e4f5f4dce2d90cf3947",
-    "categories": ["Financial analytics", "Macroeconomic intelligence", "Applied research", "Data visualization"],
-    "keywords": ["FRED", "consumer stress", "delinquency", "unemployment", "real income", "retail sales", "consumer credit", "time series"],
-    "context": ["Household demand can look resilient even as repayment stress rises or credit expands faster than income. The monitor asks whether consumption remains supported by income and employment, or whether household balance-sheet pressure is becoming harder to absorb.", "The output is a quarterly regime signal for research prioritization and scenario discussion. It is descriptive decision support—not a recession, default or market-timing forecast."],
-    "data": ["107 common quarterly observations align five public FRED series: consumer-loan delinquency, unemployment, real disposable personal income, retail sales and total consumer credit.", "The underlying official publishers are the Federal Reserve Board, Bureau of Labor Statistics, Bureau of Economic Analysis and U.S. Census Bureau. Monthly series are aligned to quarter-end and source snapshots remain in the repository.", "The latest common observation is 2026 Q3. Public releases arrive on different schedules and historical values may be revised."],
-    "architecture": ["Public FRED CSV endpoints", "Versioned raw source snapshots", "Quarter-end temporal alignment", "Year-over-year growth transforms", "40-quarter rolling standardization", "Transparent weighted stress score", "Static decision dashboard and tested outputs"],
-    "methodology": ["Real income, retail sales and consumer credit are transformed to year-over-year growth; delinquency and unemployment remain in level form.", "Each signal is standardized against its preceding 40 quarters. The score weights delinquency 30%, unemployment 25%, inverse real-income growth 20%, inverse retail-sales growth 15% and the consumer-credit-minus-income growth gap 10%.", "The composite equals 50 plus 15 times the weighted standardized signal, clipped to 0–100. Regimes are Low below 35, Guarded from 35 to below 55, Elevated from 55 to below 70 and High at 70 or above."],
-    "results": ["The latest common quarter scores 54.1 out of 100, placing the U.S. consumer at the upper edge of the Guarded regime.", "Consumer-loan delinquency was 2.62% and unemployment was 4.20% in the aligned quarter.", "Real disposable personal income increased 0.96% year over year. The result indicates pressure worth monitoring without supporting a high-stress or recession claim."],
-    "validation": ["Five automated tests verify ordered unique quarters, bounded scores, regime mapping, exact four-quarter growth calculations and dashboard payload integrity.", "The pipeline produced 107 common quarters and 68 scored quarters after the 40-quarter rolling standardization window.", "Every displayed metric is generated from the processed quarterly file rather than manually entered into the dashboard."],
-    "implications": ["Use the score to frame a quarterly review of consumer resilience, credit quality and demand-sensitive planning assumptions.", "A move into Elevated should trigger deeper segment-level analysis rather than an automatic decision; a decline should be checked against revisions and release timing."],
-    "limitations": ["National aggregates conceal income, age, geography and credit-quality differences.", "Release lags and revisions mean the latest common quarter is not a real-time nowcast.", "The weights and regime thresholds are transparent analytical choices, not statistically estimated probabilities."],
-    "gallery": [{"src":"./assets/consumer-stress-dashboard.png","alt":"Consumer Financial Stress Monitor dashboard","caption":"Latest regime, component readings and methodological boundary in one decision view."},{"src":"./assets/consumer-stress-history.png","alt":"Historical consumer stress score timeline","caption":"Quarterly composite history with Low, Guarded, Elevated and High regime bands."}],
-    "resources": [{"label":"GitHub repository","href":"https://github.com/donovankore/consumer-financial-stress-monitor","type":"code"},{"label":"Federal Reserve Economic Data","href":"https://fred.stlouisfed.org/","type":"data"}]
+    "categories": [
+      "Financial analytics",
+      "Macroeconomic intelligence",
+      "Applied research",
+      "Data visualization"
+    ],
+    "keywords": [
+      "FRED",
+      "consumer stress",
+      "delinquency",
+      "unemployment",
+      "real income",
+      "retail sales",
+      "consumer credit",
+      "time series"
+    ],
+    "context": [
+      "Household demand can look resilient even as repayment stress rises or credit expands faster than income. The monitor asks whether consumption remains supported by income and employment, or whether household balance-sheet pressure is becoming harder to absorb.",
+      "The output is a quarterly regime signal for research prioritization and scenario discussion. It is descriptive decision support—not a recession, default or market-timing forecast."
+    ],
+    "data": [
+      "107 common quarterly observations align five public FRED series: consumer-loan delinquency, unemployment, real disposable personal income, retail sales and total consumer credit.",
+      "The underlying official publishers are the Federal Reserve Board, Bureau of Labor Statistics, Bureau of Economic Analysis and U.S. Census Bureau. Monthly series are aligned to quarter-end and source snapshots remain in the repository.",
+      "The latest common observation is 2026 Q3. Public releases arrive on different schedules and historical values may be revised."
+    ],
+    "architecture": [
+      "Public FRED CSV endpoints",
+      "Versioned raw source snapshots",
+      "Quarter-end temporal alignment",
+      "Year-over-year growth transforms",
+      "40-quarter rolling standardization",
+      "Transparent weighted stress score",
+      "Static decision dashboard and tested outputs"
+    ],
+    "methodology": [
+      "Real income, retail sales and consumer credit are transformed to year-over-year growth; delinquency and unemployment remain in level form.",
+      "Each signal is standardized against its preceding 40 quarters. The score weights delinquency 30%, unemployment 25%, inverse real-income growth 20%, inverse retail-sales growth 15% and the consumer-credit-minus-income growth gap 10%.",
+      "The composite equals 50 plus 15 times the weighted standardized signal, clipped to 0–100. Regimes are Low below 35, Guarded from 35 to below 55, Elevated from 55 to below 70 and High at 70 or above."
+    ],
+    "results": [
+      "The latest common quarter scores 54.1 out of 100, placing the U.S. consumer at the upper edge of the Guarded regime.",
+      "Consumer-loan delinquency was 2.62% and unemployment was 4.20% in the aligned quarter.",
+      "Real disposable personal income increased 0.96% year over year. The result indicates pressure worth monitoring without supporting a high-stress or recession claim."
+    ],
+    "validation": [
+      "Five automated tests verify ordered unique quarters, bounded scores, regime mapping, exact four-quarter growth calculations and dashboard payload integrity.",
+      "The pipeline produced 107 common quarters and 68 scored quarters after the 40-quarter rolling standardization window.",
+      "Every displayed metric is generated from the processed quarterly file rather than manually entered into the dashboard."
+    ],
+    "implications": [
+      "Use the score to frame a quarterly review of consumer resilience, credit quality and demand-sensitive planning assumptions.",
+      "A move into Elevated should trigger deeper segment-level analysis rather than an automatic decision; a decline should be checked against revisions and release timing."
+    ],
+    "limitations": [
+      "National aggregates conceal income, age, geography and credit-quality differences.",
+      "Release lags and revisions mean the latest common quarter is not a real-time nowcast.",
+      "The weights and regime thresholds are transparent analytical choices, not statistically estimated probabilities."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/consumer-stress-dashboard.png",
+        "alt": "Consumer Financial Stress Monitor dashboard",
+        "caption": "Latest regime, component readings and methodological boundary in one decision view."
+      },
+      {
+        "src": "./assets/consumer-stress-history.png",
+        "alt": "Historical consumer stress score timeline",
+        "caption": "Quarterly composite history with Low, Guarded, Elevated and High regime bands."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/consumer-financial-stress-monitor",
+        "type": "code"
+      },
+      {
+        "label": "Federal Reserve Economic Data",
+        "href": "https://fred.stlouisfed.org/",
+        "type": "data"
+      }
+    ]
   },
   {
     "slug": "brvm-market-intelligence",
     "repository": "donovankore/brvm-market-intelligence",
     "sourceRef": "c66d4c3ee4b586c22e83f68e6d8d75cd89f291cb",
-    "categories": ["Financial analytics", "Applied research", "Data visualization"],
-    "keywords": ["BRVM", "equity research", "DuckDB", "valuation", "dividends", "liquidity", "backtest"],
-    "context": ["The BRVM serves eight West African economies, but authoritative market information is distributed across exchange bulletins, issuer reports and market tables.", "The project supports research prioritization: it asks which issuers merit deeper investigation when valuation, dividend income, trading depth and price resilience are considered together."],
-    "data": ["58 official month-end Bulletins Officiels de la Cote from January 2022 through 13 October 2026.", "2,693 issuer-month observations; 48 listed companies in the latest coverage and 36 equities meeting comparability rules.", "Extracted fields include prices, volume, value traded, P/E, dividend yield, market capitalization and exchange-level indicators. Source dates and URLs remain attached."],
-    "architecture": ["Official BRVM PDF bulletins", "Signature and source-date validation", "PDF table extraction", "Issuer-month analytical dataset", "DuckDB feature engineering", "Four-factor research screen", "Forward-return diagnostic and dashboard"],
-    "methodology": ["Eligibility requires at least 18 observations, positive P/E between 1× and 80×, dividend yield between 0% and 30%, and positive six-month average value traded.", "Cross-sectional score: valuation 30%, dividend income 25%, liquidity 25%, price resilience 20%.", "At each eligible historical month, issuers are ranked using information available then; score quartiles are compared on subsequent three-month price returns."],
-    "results": ["The latest market snapshot reported 21.33T FCFA of equity capitalization, a 17.50× market P/E and 6.40% average net dividend yield.", "Across 43 ranking dates, the top quartile returned 6.01% on average versus 7.64% for the bottom quartile—a −1.63 percentage-point spread.", "The negative validation result rejects the score as a stand-alone short-term trading strategy; it remains an explainable research-triage device."],
-    "validation": ["The forward comparison is chronological and uses only information available at each ranking date.", "The diagnostic excludes reinvested dividends, transaction costs and securities absent from the extracted bulletin universe; these limits prevent a total-return or production backtest claim."],
-    "implications": ["Use the screen to organize issuer diligence, not to automate allocation.", "A production research process should add audited statements, leverage, cash flow, governance events, transaction costs and dividend-inclusive returns."],
-    "limitations": ["Month-end data misses within-month liquidity events.", "Illiquid securities can carry stale reference prices.", "Exchange-reported P/E and dividends depend on information available at each bulletin date."],
-    "gallery": [{"src":"./assets/brvm-dashboard.jpg","alt":"BRVM analytical dashboard","caption":"Issuer screen, market structure and company-level drivers."},{"src":"./assets/brvm-validation.jpg","alt":"BRVM historical validation view","caption":"The unfavorable top-versus-bottom quartile result is retained as decision evidence."}],
-    "resources": [{"label":"Live dashboard","href":"https://donovankore.github.io/brvm-market-intelligence/","type":"live"},{"label":"GitHub repository","href":"https://github.com/donovankore/brvm-market-intelligence","type":"code"},{"label":"Official BRVM bulletins","href":"https://bfin.brvm.org/boc.aspx","type":"data"}]
+    "categories": [
+      "Financial analytics",
+      "Applied research",
+      "Data visualization"
+    ],
+    "keywords": [
+      "BRVM",
+      "equity research",
+      "DuckDB",
+      "valuation",
+      "dividends",
+      "liquidity",
+      "backtest"
+    ],
+    "context": [
+      "The BRVM serves eight West African economies, but authoritative market information is distributed across exchange bulletins, issuer reports and market tables.",
+      "The project supports research prioritization: it asks which issuers merit deeper investigation when valuation, dividend income, trading depth and price resilience are considered together."
+    ],
+    "data": [
+      "58 official month-end Bulletins Officiels de la Cote from January 2022 through 13 October 2026.",
+      "2,693 issuer-month observations; 48 listed companies in the latest coverage and 36 equities meeting comparability rules.",
+      "Extracted fields include prices, volume, value traded, P/E, dividend yield, market capitalization and exchange-level indicators. Source dates and URLs remain attached."
+    ],
+    "architecture": [
+      "Official BRVM PDF bulletins",
+      "Signature and source-date validation",
+      "PDF table extraction",
+      "Issuer-month analytical dataset",
+      "DuckDB feature engineering",
+      "Four-factor research screen",
+      "Forward-return diagnostic and dashboard"
+    ],
+    "methodology": [
+      "Eligibility requires at least 18 observations, positive P/E between 1× and 80×, dividend yield between 0% and 30%, and positive six-month average value traded.",
+      "Cross-sectional score: valuation 30%, dividend income 25%, liquidity 25%, price resilience 20%.",
+      "At each eligible historical month, issuers are ranked using information available then; score quartiles are compared on subsequent three-month price returns."
+    ],
+    "results": [
+      "The latest market snapshot reported 21.33T FCFA of equity capitalization, a 17.50× market P/E and 6.40% average net dividend yield.",
+      "Across 43 ranking dates, the top quartile returned 6.01% on average versus 7.64% for the bottom quartile—a −1.63 percentage-point spread.",
+      "The negative validation result rejects the score as a stand-alone short-term trading strategy; it remains an explainable research-triage device."
+    ],
+    "validation": [
+      "The forward comparison is chronological and uses only information available at each ranking date.",
+      "The diagnostic excludes reinvested dividends, transaction costs and securities absent from the extracted bulletin universe; these limits prevent a total-return or production backtest claim."
+    ],
+    "implications": [
+      "Use the screen to organize issuer diligence, not to automate allocation.",
+      "A production research process should add audited statements, leverage, cash flow, governance events, transaction costs and dividend-inclusive returns."
+    ],
+    "limitations": [
+      "Month-end data misses within-month liquidity events.",
+      "Illiquid securities can carry stale reference prices.",
+      "Exchange-reported P/E and dividends depend on information available at each bulletin date."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/brvm-dashboard.jpg",
+        "alt": "BRVM analytical dashboard",
+        "caption": "Issuer screen, market structure and company-level drivers."
+      },
+      {
+        "src": "./assets/brvm-validation.jpg",
+        "alt": "BRVM historical validation view",
+        "caption": "The unfavorable top-versus-bottom quartile result is retained as decision evidence."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live dashboard",
+        "href": "https://donovankore.github.io/brvm-market-intelligence/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/brvm-market-intelligence",
+        "type": "code"
+      },
+      {
+        "label": "Official BRVM bulletins",
+        "href": "https://bfin.brvm.org/boc.aspx",
+        "type": "data"
+      }
+    ]
   },
   {
     "slug": "bank-financial-health",
     "repository": "donovankore/bank-financial-health-intelligence",
     "sourceRef": "e44af0ec8eb49883da6a0082c96f2c87d7c53d5a",
-    "categories": ["Financial analytics", "Machine learning", "Data visualization"],
-    "keywords": ["FDIC", "FRED", "banking", "risk", "logistic regression", "gradient boosting", "temporal validation"],
-    "context": ["A finance or risk team cannot manually review every U.S. bank every quarter. The system prioritizes institutions for analyst attention and explains the financial signals behind that priority.", "The target is next-quarter profitability deterioration—not bank failure, default or a supervisory rating."],
-    "data": ["167,128 quarterly FDIC institution records from Q1 2018 through Q2 2026; 135,501 observations after asset, completeness and plausibility controls.", "3,719 institutions remained in the latest screening quarter. The macro layer adds the Federal Funds Rate from FRED.", "Features span profitability, efficiency, asset quality, capital, funding, liquidity, growth, quarterly movement and peer-relative position."],
-    "architecture": ["FDIC BankFind and FRED", "Reproducible extraction", "DuckDB financial-health mart", "Asset-size peer benchmarks", "Lagged feature and forward-target construction", "Time-separated model comparison", "Analyst review queue"],
-    "methodology": ["A deterioration event occurs when next-quarter ROA falls at least 25 basis points or moves from positive to negative.", "Logistic regression provides a linear benchmark; histogram gradient boosting captures non-linear relationships.", "Training ends in Q4 2024. The holdout covers Q1 2025 through Q1 2026, preventing future-period leakage."],
-    "results": ["Gradient boosting achieved 0.735 ROC-AUC and 0.234 average precision on 18,814 future-period observations.", "The top-risk decile reached 20.9% precision against a 6.0% base event rate, a 3.5× concentration lift.", "Current ROA, recent ROA movement, peer-relative efficiency and peer-relative profitability were the strongest ranking signals."],
-    "validation": ["Logistic regression achieved 0.693 ROC-AUC, 0.188 average precision and 20.5% top-decile precision; gradient boosting improved ranking performance.", "The selected model's Brier score was 0.069 versus 0.056 for logistic regression. Scores are therefore presented as ranking signals, not calibrated failure probabilities."],
-    "implications": ["Begin review with the priority queue, inspect peer and financial drivers, then confirm or contradict the signal using filings and management commentary.", "The system concentrates scarce review capacity; it does not replace professional judgment."],
-    "limitations": ["FDIC data can be revised.", "Quarterly filings miss developments between reporting dates.", "Results depend on the screening threshold and peer-group design."],
-    "gallery": [{"src":"./assets/bank-dashboard.png","alt":"Bank financial health dashboard","caption":"Sector context, peer benchmarks and model performance."},{"src":"./assets/bank-review-queue.png","alt":"Bank analyst review queue","caption":"Institution-level review priority with interpretable financial flags."}],
-    "resources": [{"label":"Live dashboard","href":"https://donovankore.github.io/bank-financial-health-intelligence/","type":"live"},{"label":"GitHub repository","href":"https://github.com/donovankore/bank-financial-health-intelligence","type":"code"},{"label":"FDIC BankFind API","href":"https://api.fdic.gov/banks/docs","type":"data"}]
+    "categories": [
+      "Financial analytics",
+      "Machine learning",
+      "Data visualization"
+    ],
+    "keywords": [
+      "FDIC",
+      "FRED",
+      "banking",
+      "risk",
+      "logistic regression",
+      "gradient boosting",
+      "temporal validation"
+    ],
+    "context": [
+      "A finance or risk team cannot manually review every U.S. bank every quarter. The system prioritizes institutions for analyst attention and explains the financial signals behind that priority.",
+      "The target is next-quarter profitability deterioration—not bank failure, default or a supervisory rating."
+    ],
+    "data": [
+      "167,128 quarterly FDIC institution records from Q1 2018 through Q2 2026; 135,501 observations after asset, completeness and plausibility controls.",
+      "3,719 institutions remained in the latest screening quarter. The macro layer adds the Federal Funds Rate from FRED.",
+      "Features span profitability, efficiency, asset quality, capital, funding, liquidity, growth, quarterly movement and peer-relative position."
+    ],
+    "architecture": [
+      "FDIC BankFind and FRED",
+      "Reproducible extraction",
+      "DuckDB financial-health mart",
+      "Asset-size peer benchmarks",
+      "Lagged feature and forward-target construction",
+      "Time-separated model comparison",
+      "Analyst review queue"
+    ],
+    "methodology": [
+      "A deterioration event occurs when next-quarter ROA falls at least 25 basis points or moves from positive to negative.",
+      "Logistic regression provides a linear benchmark; histogram gradient boosting captures non-linear relationships.",
+      "Training ends in Q4 2024. The holdout covers Q1 2025 through Q1 2026, preventing future-period leakage."
+    ],
+    "results": [
+      "Gradient boosting achieved 0.735 ROC-AUC and 0.234 average precision on 18,814 future-period observations.",
+      "The top-risk decile reached 20.9% precision against a 6.0% base event rate, a 3.5× concentration lift.",
+      "Current ROA, recent ROA movement, peer-relative efficiency and peer-relative profitability were the strongest ranking signals."
+    ],
+    "validation": [
+      "Logistic regression achieved 0.693 ROC-AUC, 0.188 average precision and 20.5% top-decile precision; gradient boosting improved ranking performance.",
+      "The selected model's Brier score was 0.069 versus 0.056 for logistic regression. Scores are therefore presented as ranking signals, not calibrated failure probabilities."
+    ],
+    "implications": [
+      "Begin review with the priority queue, inspect peer and financial drivers, then confirm or contradict the signal using filings and management commentary.",
+      "The system concentrates scarce review capacity; it does not replace professional judgment."
+    ],
+    "limitations": [
+      "FDIC data can be revised.",
+      "Quarterly filings miss developments between reporting dates.",
+      "Results depend on the screening threshold and peer-group design."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/bank-dashboard.png",
+        "alt": "Bank financial health dashboard",
+        "caption": "Sector context, peer benchmarks and model performance."
+      },
+      {
+        "src": "./assets/bank-review-queue.png",
+        "alt": "Bank analyst review queue",
+        "caption": "Institution-level review priority with interpretable financial flags."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live dashboard",
+        "href": "https://donovankore.github.io/bank-financial-health-intelligence/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/bank-financial-health-intelligence",
+        "type": "code"
+      },
+      {
+        "label": "FDIC BankFind API",
+        "href": "https://api.fdic.gov/banks/docs",
+        "type": "data"
+      }
+    ]
   },
   {
     "slug": "airline-strategic-finance",
     "repository": "donovankore/airline-strategic-finance-intelligence",
     "sourceRef": "3a8b8d247e883266ce2f9c07510bafd346e5b151",
-    "categories": ["Financial analytics", "Operations research", "Data visualization"],
-    "keywords": ["airlines", "SEC", "DOT", "BTS", "operating margin", "load factor", "fuel sensitivity", "Excel"],
-    "context": ["The analysis compares American, Delta, Southwest and United from 2019 through 2025 to understand resilience, utilization and exposure to fuel or demand changes.", "It combines regulatory financial statements with operational data; it does not claim route-level profitability."],
-    "data": ["28 annual carrier-year records from SEC 10-K Company Facts, 336 carrier-month operating records from DOT/BTS T-100, and quarterly fare observations through 2024.", "Annual financial facts require 10-K fiscal-year observations lasting 300–400 days; ticker-year uniqueness and 0%–100% load-factor bounds are tested.", "Fare analysis stops at 2024 because reported market-passenger coverage breaks beginning in 2025 Q3."],
-    "architecture": ["SEC Company Facts and DOT/BTS files", "Python source validation and normalization", "Analysis-ready CSV and SQLite", "SQL peer and recovery analysis", "Excel decision model", "Publication figures and executive memo"],
-    "methodology": ["Operating margin equals operating income divided by revenue; operating cash-flow margin uses operating cash flow divided by revenue.", "Net debt equals total debt less cash and restricted cash. Load factor equals passengers divided by available seats.", "The fuel sensitivity increases reported 2025 fuel expense by 15% while holding revenue, capacity and non-fuel costs constant."],
-    "results": ["Delta led 2025 operating profitability with $63.4B revenue and 9.2% operating margin; fuel cost was 15.5% of revenue.", "United led operating cash generation with a 14.3% operating cash-flow margin.", "American carried $24.2B of net debt and a 2.7% operating margin; Southwest recorded a 74.4% load factor and 1.5% operating margin.", "Under the narrow +15% fuel-cost sensitivity, American and Southwest move into operating losses while Delta and United remain positive."],
-    "validation": ["The pipeline tests expected record counts, duplicate ticker-years, missing core financial values and impossible load factors.", "Sensitivity output is not a forecast: it excludes hedging, price response, network changes and management action."],
-    "implications": ["Delta and United show the greatest capacity to absorb a fuel-cost shock in this simplified case.", "American's decision frame emphasizes debt and margin; Southwest's emphasizes utilization, fare realization and margin together."],
-    "limitations": ["Public data cannot allocate costs reliably at route level.", "SEC tagging differs by carrier and requires documented fallbacks.", "Cash includes restricted cash for year-to-year consistency."],
-    "gallery": [{"src":"./assets/airline-2025-performance.png","alt":"2025 airline financial comparison","caption":"Revenue and profitability comparison across four U.S. carriers."},{"src":"./assets/airline-margin-trend.png","alt":"Airline operating margin trend","caption":"Operating-margin recovery from 2019 through 2025."},{"src":"./assets/airline-load-factor.png","alt":"Airline passenger load factor trend","caption":"Capacity utilization by carrier."},{"src":"./assets/airline-fuel-sensitivity.png","alt":"Airline fuel cost sensitivity","caption":"Illustrative 15% increase in reported fuel expense, holding other drivers constant."}],
-    "resources": [{"label":"GitHub repository","href":"https://github.com/donovankore/airline-strategic-finance-intelligence","type":"code"},{"label":"SEC Company Facts API","href":"https://www.sec.gov/search-filings/edgar-application-programming-interfaces","type":"data"},{"label":"DOT/BTS T-100","href":"https://catalog.data.gov/dataset/aff-t100-segment-summary-by-carrier","type":"data"}]
+    "categories": [
+      "Financial analytics",
+      "Operations research",
+      "Data visualization"
+    ],
+    "keywords": [
+      "airlines",
+      "SEC",
+      "DOT",
+      "BTS",
+      "operating margin",
+      "load factor",
+      "fuel sensitivity",
+      "Excel"
+    ],
+    "context": [
+      "The analysis compares American, Delta, Southwest and United from 2019 through 2025 to understand resilience, utilization and exposure to fuel or demand changes.",
+      "It combines regulatory financial statements with operational data; it does not claim route-level profitability."
+    ],
+    "data": [
+      "28 annual carrier-year records from SEC 10-K Company Facts, 336 carrier-month operating records from DOT/BTS T-100, and quarterly fare observations through 2024.",
+      "Annual financial facts require 10-K fiscal-year observations lasting 300–400 days; ticker-year uniqueness and 0%–100% load-factor bounds are tested.",
+      "Fare analysis stops at 2024 because reported market-passenger coverage breaks beginning in 2025 Q3."
+    ],
+    "architecture": [
+      "SEC Company Facts and DOT/BTS files",
+      "Python source validation and normalization",
+      "Analysis-ready CSV and SQLite",
+      "SQL peer and recovery analysis",
+      "Excel decision model",
+      "Publication figures and executive memo"
+    ],
+    "methodology": [
+      "Operating margin equals operating income divided by revenue; operating cash-flow margin uses operating cash flow divided by revenue.",
+      "Net debt equals total debt less cash and restricted cash. Load factor equals passengers divided by available seats.",
+      "The fuel sensitivity increases reported 2025 fuel expense by 15% while holding revenue, capacity and non-fuel costs constant."
+    ],
+    "results": [
+      "Delta led 2025 operating profitability with $63.4B revenue and 9.2% operating margin; fuel cost was 15.5% of revenue.",
+      "United led operating cash generation with a 14.3% operating cash-flow margin.",
+      "American carried $24.2B of net debt and a 2.7% operating margin; Southwest recorded a 74.4% load factor and 1.5% operating margin.",
+      "Under the narrow +15% fuel-cost sensitivity, American and Southwest move into operating losses while Delta and United remain positive."
+    ],
+    "validation": [
+      "The pipeline tests expected record counts, duplicate ticker-years, missing core financial values and impossible load factors.",
+      "Sensitivity output is not a forecast: it excludes hedging, price response, network changes and management action."
+    ],
+    "implications": [
+      "Delta and United show the greatest capacity to absorb a fuel-cost shock in this simplified case.",
+      "American's decision frame emphasizes debt and margin; Southwest's emphasizes utilization, fare realization and margin together."
+    ],
+    "limitations": [
+      "Public data cannot allocate costs reliably at route level.",
+      "SEC tagging differs by carrier and requires documented fallbacks.",
+      "Cash includes restricted cash for year-to-year consistency."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/airline-2025-performance.png",
+        "alt": "2025 airline financial comparison",
+        "caption": "Revenue and profitability comparison across four U.S. carriers."
+      },
+      {
+        "src": "./assets/airline-margin-trend.png",
+        "alt": "Airline operating margin trend",
+        "caption": "Operating-margin recovery from 2019 through 2025."
+      },
+      {
+        "src": "./assets/airline-load-factor.png",
+        "alt": "Airline passenger load factor trend",
+        "caption": "Capacity utilization by carrier."
+      },
+      {
+        "src": "./assets/airline-fuel-sensitivity.png",
+        "alt": "Airline fuel cost sensitivity",
+        "caption": "Illustrative 15% increase in reported fuel expense, holding other drivers constant."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/airline-strategic-finance-intelligence",
+        "type": "code"
+      },
+      {
+        "label": "SEC Company Facts API",
+        "href": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "type": "data"
+      },
+      {
+        "label": "DOT/BTS T-100",
+        "href": "https://catalog.data.gov/dataset/aff-t100-segment-summary-by-carrier",
+        "type": "data"
+      }
+    ]
   },
   {
     "slug": "sba-lending-strategy",
     "repository": "donovankore/SBA-7a-Lending-Market-Strategy",
     "sourceRef": "75adaa8a6aec5829baffd8a75b443617ce5d0045",
-    "categories": ["Financial analytics", "Business intelligence", "Applied research"],
-    "keywords": ["SBA 7(a)", "lending", "market strategy", "portfolio", "segmentation", "scenario analysis"],
-    "context": ["The project asks which state–industry segments an SBA lender should investigate first while balancing momentum, market depth, seasoned outcomes and competition.", "It supports market diligence—not borrower underwriting, pricing or a national rollout decision."],
-    "data": ["178,461 non-cancelled FY2023–FY2025 approvals totaling $84.24B, with $61.83B guaranteed and 73.4% weighted guarantee coverage.", "A separate mature layer uses 204,286 resolved FY2010–FY2014 loans. Borrower-level files remain local; only non-identifying aggregates are published.", "Official source: SBA 7(a) & 504 FOIA files and data dictionary, as of 30 June 2026."],
-    "architecture": ["Official SBA loan-level files", "Local controlled download", "Validation and status normalization", "NAICS and geographic aggregation", "Recent market and seasoned outcome layers", "Opportunity scoring", "Pilot-sizing dashboard"],
-    "methodology": ["Eligible segments require at least 150 recent loans and 120 resolved historical loans.", "Score weights: market momentum 30%, demand depth 30%, inverse historical loss ratio 25%, market fragmentation 15%.", "Historical loss ratio uses observed charge-off dollars divided by approval dollars among currently resolved loans."],
-    "results": ["Leading diligence segments were California Other Services, Florida Health Care & Social Assistance, and California Manufacturing.", "A purely illustrative 1% share of FY2025 activity across five leading segments equals about $16.4M in gross originations and $4.2M of uncovered exposure.", "The output supports a controlled 90-day pilot with pre-established scale, refine or stop criteria."],
-    "validation": ["The design separates current market activity from seasoned outcomes and enforces minimum sample sizes.", "Loss ratios are observed historical cohort outcomes—not predicted default rates. Jobs supported are lender-reported and not independently validated by SBA."],
-    "implications": ["Validate credit policy, partner coverage and servicing capacity before outreach.", "Measure qualified applications, decline reasons, cycle time, rework and approval size before scaling."],
-    "limitations": ["SBA activity is not the full addressable market.", "Approval records do not measure unmet demand or application approval rates.", "Public files omit borrower financials, pricing, servicing cost and profitability."],
-    "gallery": [{"src":"./assets/sba-dashboard.png","alt":"SBA lending strategy dashboard","caption":"State–industry opportunity screen and scenario sizing."},{"src":"./assets/sba-overview.png","alt":"SBA market strategy overview","caption":"Public analytical artifact built from official SBA records."}],
-    "resources": [{"label":"Live dashboard","href":"https://donovankore.github.io/SBA-7a-Lending-Market-Strategy/","type":"live"},{"label":"GitHub repository","href":"https://github.com/donovankore/SBA-7a-Lending-Market-Strategy","type":"code"},{"label":"Official SBA dataset","href":"https://data.sba.gov/dataset/7a-504-foia","type":"data"}]
+    "categories": [
+      "Financial analytics",
+      "Business intelligence",
+      "Applied research"
+    ],
+    "keywords": [
+      "SBA 7(a)",
+      "lending",
+      "market strategy",
+      "portfolio",
+      "segmentation",
+      "scenario analysis"
+    ],
+    "context": [
+      "The project asks which state–industry segments an SBA lender should investigate first while balancing momentum, market depth, seasoned outcomes and competition.",
+      "It supports market diligence—not borrower underwriting, pricing or a national rollout decision."
+    ],
+    "data": [
+      "178,461 non-cancelled FY2023–FY2025 approvals totaling $84.24B, with $61.83B guaranteed and 73.4% weighted guarantee coverage.",
+      "A separate mature layer uses 204,286 resolved FY2010–FY2014 loans. Borrower-level files remain local; only non-identifying aggregates are published.",
+      "Official source: SBA 7(a) & 504 FOIA files and data dictionary, as of 30 June 2026."
+    ],
+    "architecture": [
+      "Official SBA loan-level files",
+      "Local controlled download",
+      "Validation and status normalization",
+      "NAICS and geographic aggregation",
+      "Recent market and seasoned outcome layers",
+      "Opportunity scoring",
+      "Pilot-sizing dashboard"
+    ],
+    "methodology": [
+      "Eligible segments require at least 150 recent loans and 120 resolved historical loans.",
+      "Score weights: market momentum 30%, demand depth 30%, inverse historical loss ratio 25%, market fragmentation 15%.",
+      "Historical loss ratio uses observed charge-off dollars divided by approval dollars among currently resolved loans."
+    ],
+    "results": [
+      "Leading diligence segments were California Other Services, Florida Health Care & Social Assistance, and California Manufacturing.",
+      "A purely illustrative 1% share of FY2025 activity across five leading segments equals about $16.4M in gross originations and $4.2M of uncovered exposure.",
+      "The output supports a controlled 90-day pilot with pre-established scale, refine or stop criteria."
+    ],
+    "validation": [
+      "The design separates current market activity from seasoned outcomes and enforces minimum sample sizes.",
+      "Loss ratios are observed historical cohort outcomes—not predicted default rates. Jobs supported are lender-reported and not independently validated by SBA."
+    ],
+    "implications": [
+      "Validate credit policy, partner coverage and servicing capacity before outreach.",
+      "Measure qualified applications, decline reasons, cycle time, rework and approval size before scaling."
+    ],
+    "limitations": [
+      "SBA activity is not the full addressable market.",
+      "Approval records do not measure unmet demand or application approval rates.",
+      "Public files omit borrower financials, pricing, servicing cost and profitability."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/sba-dashboard.png",
+        "alt": "SBA lending strategy dashboard",
+        "caption": "State–industry opportunity screen and scenario sizing."
+      },
+      {
+        "src": "./assets/sba-overview.png",
+        "alt": "SBA market strategy overview",
+        "caption": "Public analytical artifact built from official SBA records."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live dashboard",
+        "href": "https://donovankore.github.io/SBA-7a-Lending-Market-Strategy/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/SBA-7a-Lending-Market-Strategy",
+        "type": "code"
+      },
+      {
+        "label": "Official SBA dataset",
+        "href": "https://data.sba.gov/dataset/7a-504-foia",
+        "type": "data"
+      }
+    ]
   },
   {
     "slug": "supply-chain-control-tower",
     "repository": "donovankore/Supply-Chain-Profitability-Control-Tower",
     "sourceRef": "87e8b9b29c6ece5974495b82909338b16de75090",
-    "categories": ["Supply chain", "Business intelligence", "Operations research"],
-    "keywords": ["supply chain", "OTIF", "margin", "stockouts", "forecast accuracy", "supplier performance", "synthetic data"],
-    "context": ["The control tower asks where supplier, inventory and fulfillment failures reduce contribution margin and which intervention leadership should prioritize.", "The complete dataset is synthetic and deterministic so the workflow is safe to publish and reproduce."],
-    "data": ["36,020 generated raw order lines include controlled duplicates, missing supplier values and invalid freight costs; 35,958 validated lines remain after cleaning.", "The analysis covers January 2024 through December 2025 and aggregates 17,980 orders.", "KPI definitions connect net revenue, contribution margin, on-time delivery, fill rate, stockouts and forecast accuracy."],
-    "architecture": ["Deterministic synthetic generator", "Controlled quality defects", "Validation and feature engineering", "SQL decision questions", "Dashboard data model", "Interactive recovery scenario", "Management action plan"],
-    "methodology": ["Net revenue equals gross sales less returned-unit value. Contribution margin subtracts product and freight costs.", "On-time delivery compares delivery date with promise date; forecast accuracy uses one minus weighted absolute percentage error.", "Recovery opportunity equals 22% of freight spend on late lines plus 8% of revenue exposed to modeled stockouts."],
-    "results": ["Net revenue was $11.72M and contribution margin $4.01M, or 34.2%.", "On-time delivery was 92.9% against a 95% target; stockouts were 10.6% against an 8% target; forecast accuracy was 88.3%.", "The illustrative recovery model estimates $109K across late-freight inefficiency and stockout exposure."],
-    "validation": ["The deterministic generator and automated tests make row counts, defects and KPI output reproducible.", "The recovery estimate is a scenario, not realized savings or a financial forecast."],
-    "implications": ["Run a 60-day supplier recovery sprint focused on the lowest-performing suppliers.", "Recalculate reorder points for high-risk SKUs and review OTIF exceptions weekly with named owners."],
-    "limitations": ["No real company operations are represented.", "Production assumptions require Finance and Operations calibration.", "A deployed system would need ERP, WMS, TMS, invoice and contract data."],
-    "gallery": [{"src":"./assets/supply-dashboard.png","alt":"Supply chain control tower dashboard","caption":"Service, inventory and contribution-margin decision view."},{"src":"./assets/supply-overview.png","alt":"Supply chain control tower overview","caption":"Synthetic, reproducible operating-performance case study."}],
-    "resources": [{"label":"Live dashboard","href":"https://donovankore.github.io/Supply-Chain-Profitability-Control-Tower/","type":"live"},{"label":"GitHub repository","href":"https://github.com/donovankore/Supply-Chain-Profitability-Control-Tower","type":"code"}]
+    "categories": [
+      "Supply chain",
+      "Business intelligence",
+      "Operations research"
+    ],
+    "keywords": [
+      "supply chain",
+      "OTIF",
+      "margin",
+      "stockouts",
+      "forecast accuracy",
+      "supplier performance",
+      "synthetic data"
+    ],
+    "context": [
+      "The control tower asks where supplier, inventory and fulfillment failures reduce contribution margin and which intervention leadership should prioritize.",
+      "The complete dataset is synthetic and deterministic so the workflow is safe to publish and reproduce."
+    ],
+    "data": [
+      "36,020 generated raw order lines include controlled duplicates, missing supplier values and invalid freight costs; 35,958 validated lines remain after cleaning.",
+      "The analysis covers January 2024 through December 2025 and aggregates 17,980 orders.",
+      "KPI definitions connect net revenue, contribution margin, on-time delivery, fill rate, stockouts and forecast accuracy."
+    ],
+    "architecture": [
+      "Deterministic synthetic generator",
+      "Controlled quality defects",
+      "Validation and feature engineering",
+      "SQL decision questions",
+      "Dashboard data model",
+      "Interactive recovery scenario",
+      "Management action plan"
+    ],
+    "methodology": [
+      "Net revenue equals gross sales less returned-unit value. Contribution margin subtracts product and freight costs.",
+      "On-time delivery compares delivery date with promise date; forecast accuracy uses one minus weighted absolute percentage error.",
+      "Recovery opportunity equals 22% of freight spend on late lines plus 8% of revenue exposed to modeled stockouts."
+    ],
+    "results": [
+      "Net revenue was $11.72M and contribution margin $4.01M, or 34.2%.",
+      "On-time delivery was 92.9% against a 95% target; stockouts were 10.6% against an 8% target; forecast accuracy was 88.3%.",
+      "The illustrative recovery model estimates $109K across late-freight inefficiency and stockout exposure."
+    ],
+    "validation": [
+      "The deterministic generator and automated tests make row counts, defects and KPI output reproducible.",
+      "The recovery estimate is a scenario, not realized savings or a financial forecast."
+    ],
+    "implications": [
+      "Run a 60-day supplier recovery sprint focused on the lowest-performing suppliers.",
+      "Recalculate reorder points for high-risk SKUs and review OTIF exceptions weekly with named owners."
+    ],
+    "limitations": [
+      "No real company operations are represented.",
+      "Production assumptions require Finance and Operations calibration.",
+      "A deployed system would need ERP, WMS, TMS, invoice and contract data."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/supply-dashboard.png",
+        "alt": "Supply chain control tower dashboard",
+        "caption": "Service, inventory and contribution-margin decision view."
+      },
+      {
+        "src": "./assets/supply-overview.png",
+        "alt": "Supply chain control tower overview",
+        "caption": "Synthetic, reproducible operating-performance case study."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live dashboard",
+        "href": "https://donovankore.github.io/Supply-Chain-Profitability-Control-Tower/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/Supply-Chain-Profitability-Control-Tower",
+        "type": "code"
+      }
+    ]
+  },
+  {
+    "slug": "pricing-margin-intelligence",
+    "repository": "donovankore/pricing-margin-intelligence",
+    "sourceRef": "002ceea934a2bd15db7b57ff8f0aca4275982a74",
+    "categories": [
+      "Commercial analytics",
+      "Financial analytics",
+      "Business intelligence",
+      "Applied research"
+    ],
+    "keywords": [
+      "pricing",
+      "contribution margin",
+      "discount leakage",
+      "price-volume-mix",
+      "customer profitability",
+      "revenue operations",
+      "synthetic data"
+    ],
+    "context": [
+      "Finance and Revenue Operations need to know where discounting crosses an agreed commercial boundary and whether the resulting revenue still produces acceptable contribution margin.",
+      "The system prioritizes account, category and channel reviews. It does not automate a price increase or replace the judgment of Sales, Finance or account leadership."
+    ],
+    "data": [
+      "A deterministic generator produces 48,000 synthetic order lines from January 2024 through December 2025 across 240 accounts, 32 SKUs, four product categories, four U.S. regions and three sales channels.",
+      "Each line records list price, realized discount, unit cost, freight, revenue, contribution, segment guardrail and a recoverable-opportunity field.",
+      "All organizations, accounts, prices, costs and transactions are synthetic and reproducible from seed 20261210."
+    ],
+    "architecture": [
+      "Deterministic synthetic generator",
+      "Order-line validation",
+      "Realized-price and contribution layer",
+      "Segment discount guardrails",
+      "Price-volume-mix decomposition",
+      "Ranked account review queue",
+      "Executive dashboard and brief"
+    ],
+    "methodology": [
+      "Contribution equals realized revenue less product cost and freight. Contribution margin divides that value by realized revenue.",
+      "Discount guardrails are 14% for Enterprise, 10% for Mid-market and 7% for SMB. A line enters the review population only when its realized discount exceeds the relevant guardrail.",
+      "The recovery scenario retains 55% of the gross excess discount. Price, volume and mix effects reconcile the change in synthetic 2025 revenue against 2024."
+    ],
+    "results": [
+      "The dataset contains $152.1M of synthetic revenue and a 34.4% contribution margin across 48,000 validated order lines.",
+      "40.2% of revenue sits on order lines above the stated segment discount guardrail.",
+      "The conservative recovery scenario identifies $1.38M for structured review. Automation contributes $646.9K and the Partner channel $654.9K of that modeled amount."
+    ],
+    "validation": [
+      "Six automated tests verify row count and unique identifiers, date and discount bounds, contribution reconciliation, guardrail logic, grouped revenue reconciliation and price-volume-mix reconciliation.",
+      "The generator is deterministic, so the public outputs can be rebuilt and checked against the committed analytical results."
+    ],
+    "implications": [
+      "Begin with the Partner channel and Automation category, then review the ranked account queue jointly with Sales before changing any commercial policy.",
+      "Run a controlled pilot and monitor win rate, retention, realized margin and exception volume before scaling a guardrail change."
+    ],
+    "limitations": [
+      "The data is entirely synthetic and represents no real company or customer.",
+      "The recovery scenario excludes demand elasticity, churn, competitive response, rebates, returns, taxes, working capital and implementation cost.",
+      "Modeled opportunity is not realized savings, revenue guidance or a forecast."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/pricing-dashboard.png",
+        "alt": "Pricing and margin executive dashboard",
+        "caption": "Validated order lines, contribution margin, modeled recovery and price-volume-mix in one decision view."
+      },
+      {
+        "src": "./assets/pricing-margin-art.png",
+        "alt": "Abstract editorial representation of pricing bands and margin movement",
+        "caption": "Generated editorial artwork representing the analytical relationship between pricing corridors and margin."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live dashboard",
+        "href": "https://donovankore.com/pricing-margin-intelligence/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/pricing-margin-intelligence",
+        "type": "code"
+      }
+    ]
   },
   {
     "slug": "fpa-saas-forecast",
     "repository": "donovankore/fpa-saas-budget-forecast",
     "sourceRef": "202d4f85049504c9c85c06596c07e58d0d6a3fb4",
     "categories": ["Financial analytics", "Business intelligence"],
-    "keywords": ["FP&A", "SaaS", "budget", "forecast", "variance", "Excel", "headcount", "churn"],
-    "context": ["Management needs to understand why first-half profitability is below plan, what the full-year outcome is likely to be and which operating actions should receive attention.", "All company names and figures are synthetic; the case demonstrates an auditable planning process rather than a real company outcome."],
-    "data": ["Monthly synthetic operating data for FY2026, with January–June actuals and July–December forecast.", "Drivers include customers, churn, average revenue per account, gross margin, headcount, payroll and operating expenses.", "A Python check independently recalculates YTD variances from the CSV source."],
-    "architecture": ["Monthly operating data", "Budget and actual layer", "Editable base and downside assumptions", "Driver-based monthly forecast", "Budget-versus-actual bridge", "Executive summary and actions"],
-    "methodology": ["Revenue is built from customer movement, churn and ARPA; cost and EBITDA flow from gross margin, headcount and expense assumptions.", "One model supports Base and Downside cases so scenario changes remain traceable.", "The workbook separates data, assumptions, forecast, budget-versus-actual analysis and management output."],
-    "results": ["FY2026 revenue is forecast at $10.18M, $0.44M below budget; EBITDA is forecast at $0.16M, $0.76M below budget.", "YTD EBITDA was $310.8K below plan, with lower revenue, weaker gross margin and payroll growth ahead of plan.", "Ending headcount reaches budget while customers remain below plan, creating an efficiency gap."],
-    "validation": ["The standard-library Python script reproduces the YTD variance summary from the CSV source.", "Scenario figures are internally modeled and synthetic; they are not observed company performance."],
-    "implications": ["Prioritize retention, stage hiring against customer and revenue attainment, and review sales-and-marketing efficiency monthly.", "Track hosting, support and vendor initiatives as explicit gross-margin recovery drivers."],
-    "limitations": ["Synthetic company and operating data.", "The model is an educational planning artifact, not audited guidance.", "Forecast quality is only as strong as the documented driver assumptions."],
-    "gallery": [{"src":"./assets/fpa-executive-summary.png","alt":"SaaS FP&A executive summary","caption":"Full-year outlook, variance and management actions."},{"src":"./assets/fpa-budget-actual.png","alt":"SaaS budget versus actual analysis","caption":"YTD performance bridge with favorable and unfavorable assessment."},{"src":"./assets/fpa-assumptions.png","alt":"SaaS forecast assumptions","caption":"Editable Base and Downside drivers."}],
-    "resources": [{"label":"GitHub repository","href":"https://github.com/donovankore/fpa-saas-budget-forecast","type":"code"}]
+    "keywords": [
+      "FP&A",
+      "SaaS",
+      "budget",
+      "forecast",
+      "variance",
+      "Excel",
+      "headcount",
+      "churn"
+    ],
+    "context": [
+      "Management needs to understand why first-half profitability is below plan, what the full-year outcome is likely to be and which operating actions should receive attention.",
+      "All company names and figures are synthetic; the case demonstrates an auditable planning process rather than a real company outcome."
+    ],
+    "data": [
+      "Monthly synthetic operating data for FY2026, with January–June actuals and July–December forecast.",
+      "Drivers include customers, churn, average revenue per account, gross margin, headcount, payroll and operating expenses.",
+      "A Python check independently recalculates YTD variances from the CSV source."
+    ],
+    "architecture": [
+      "Monthly operating data",
+      "Budget and actual layer",
+      "Editable base and downside assumptions",
+      "Driver-based monthly forecast",
+      "Budget-versus-actual bridge",
+      "Executive summary and actions"
+    ],
+    "methodology": [
+      "Revenue is built from customer movement, churn and ARPA; cost and EBITDA flow from gross margin, headcount and expense assumptions.",
+      "One model supports Base and Downside cases so scenario changes remain traceable.",
+      "The workbook separates data, assumptions, forecast, budget-versus-actual analysis and management output."
+    ],
+    "results": [
+      "FY2026 revenue is forecast at $10.18M, $0.44M below budget; EBITDA is forecast at $0.16M, $0.76M below budget.",
+      "YTD EBITDA was $310.8K below plan, with lower revenue, weaker gross margin and payroll growth ahead of plan.",
+      "Ending headcount reaches budget while customers remain below plan, creating an efficiency gap."
+    ],
+    "validation": [
+      "The standard-library Python script reproduces the YTD variance summary from the CSV source.",
+      "Scenario figures are internally modeled and synthetic; they are not observed company performance."
+    ],
+    "implications": [
+      "Prioritize retention, stage hiring against customer and revenue attainment, and review sales-and-marketing efficiency monthly.",
+      "Track hosting, support and vendor initiatives as explicit gross-margin recovery drivers."
+    ],
+    "limitations": [
+      "Synthetic company and operating data.",
+      "The model is an educational planning artifact, not audited guidance.",
+      "Forecast quality is only as strong as the documented driver assumptions."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/fpa-executive-summary.png",
+        "alt": "SaaS FP&A executive summary",
+        "caption": "Full-year outlook, variance and management actions."
+      },
+      {
+        "src": "./assets/fpa-budget-actual.png",
+        "alt": "SaaS budget versus actual analysis",
+        "caption": "YTD performance bridge with favorable and unfavorable assessment."
+      },
+      {
+        "src": "./assets/fpa-assumptions.png",
+        "alt": "SaaS forecast assumptions",
+        "caption": "Editable Base and Downside drivers."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/fpa-saas-budget-forecast",
+        "type": "code"
+      }
+    ]
   },
   {
     "slug": "amazon-sales-analysis",
     "repository": "donovankore/amazon-sales-analysis",
     "sourceRef": "f568ae42e85202a19634fcb20d2526114b46a3d8",
     "categories": ["Business intelligence", "Data visualization"],
-    "keywords": ["sales", "Excel", "pivot tables", "discount", "region", "category", "Kaggle"],
-    "context": ["The exploratory project examines how time, category, geography, quantity and discounting relate to revenue in a Kaggle sales dataset.", "Amazon is the dataset theme; the project does not imply employment, sponsorship or an official Amazon affiliation."],
-    "data": ["More than 50,000 sales records with order date, product category, price, discount, customer region, payment method and revenue.", "The repository includes the cleaned workbook and exported monthly, category and regional charts."],
-    "architecture": ["Kaggle workbook", "Spreadsheet cleaning", "Pivot-table aggregation", "Time, category and regional views", "Discount and quantity comparisons", "Interpretive summary"],
-    "methodology": ["Excel and Google Sheets pivot tables summarize revenue by month, category and region.", "The analysis compares revenue with discount levels and quantity sold; it remains descriptive rather than causal."],
-    "results": ["Revenue was relatively stable over time without strong seasonality in the supplied data.", "Category and regional revenue were comparatively balanced.", "Higher discount levels were associated with lower total revenue, while greater quantity sold aligned with greater revenue."],
-    "validation": ["No formal predictive or statistical validation was documented.", "The findings are exploratory associations and should not be interpreted as causal effects."],
-    "implications": ["The balanced category and regional mix suggests future analysis should focus on margin, customer segments and promotional response rather than headline revenue alone."],
-    "limitations": ["Dataset provenance is Kaggle rather than an official company system.", "The repository does not document sampling, experimental design or profitability.", "Discount associations may reflect product mix and selection effects."],
-    "gallery": [{"src":"./assets/amazon-revenue.png","alt":"Monthly sales revenue","caption":"Monthly revenue trend across the supplied records."},{"src":"./assets/amazon-region.png","alt":"Sales revenue by region","caption":"Regional revenue comparison."},{"src":"./assets/amazon-categories.png","alt":"Sales revenue by product category","caption":"Category contribution to revenue."}],
-    "resources": [{"label":"GitHub repository","href":"https://github.com/donovankore/amazon-sales-analysis","type":"code"}]
+    "keywords": [
+      "sales",
+      "Excel",
+      "pivot tables",
+      "discount",
+      "region",
+      "category",
+      "Kaggle"
+    ],
+    "context": [
+      "The exploratory project examines how time, category, geography, quantity and discounting relate to revenue in a Kaggle sales dataset.",
+      "Amazon is the dataset theme; the project does not imply employment, sponsorship or an official Amazon affiliation."
+    ],
+    "data": [
+      "More than 50,000 sales records with order date, product category, price, discount, customer region, payment method and revenue.",
+      "The repository includes the cleaned workbook and exported monthly, category and regional charts."
+    ],
+    "architecture": [
+      "Kaggle workbook",
+      "Spreadsheet cleaning",
+      "Pivot-table aggregation",
+      "Time, category and regional views",
+      "Discount and quantity comparisons",
+      "Interpretive summary"
+    ],
+    "methodology": [
+      "Excel and Google Sheets pivot tables summarize revenue by month, category and region.",
+      "The analysis compares revenue with discount levels and quantity sold; it remains descriptive rather than causal."
+    ],
+    "results": [
+      "Revenue was relatively stable over time without strong seasonality in the supplied data.",
+      "Category and regional revenue were comparatively balanced.",
+      "Higher discount levels were associated with lower total revenue, while greater quantity sold aligned with greater revenue."
+    ],
+    "validation": [
+      "No formal predictive or statistical validation was documented.",
+      "The findings are exploratory associations and should not be interpreted as causal effects."
+    ],
+    "implications": [
+      "The balanced category and regional mix suggests future analysis should focus on margin, customer segments and promotional response rather than headline revenue alone."
+    ],
+    "limitations": [
+      "Dataset provenance is Kaggle rather than an official company system.",
+      "The repository does not document sampling, experimental design or profitability.",
+      "Discount associations may reflect product mix and selection effects."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/amazon-revenue.png",
+        "alt": "Monthly sales revenue",
+        "caption": "Monthly revenue trend across the supplied records."
+      },
+      {
+        "src": "./assets/amazon-region.png",
+        "alt": "Sales revenue by region",
+        "caption": "Regional revenue comparison."
+      },
+      {
+        "src": "./assets/amazon-categories.png",
+        "alt": "Sales revenue by product category",
+        "caption": "Category contribution to revenue."
+      }
+    ],
+    "resources": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/amazon-sales-analysis",
+        "type": "code"
+      }
+    ]
   },
   {
     "slug": "kova-event-platform",
     "repository": "donovankore/kova-event-discovery-platform",
     "sourceRef": "1f23d0d8a15c4d5a50f3c9434967515c0cc2db48",
     "categories": ["Software development", "Data visualization"],
-    "keywords": ["KOVA", "Abidjan", "events", "ticketing", "mobile-first", "creator tools", "prototype"],
-    "context": ["KOVA is an independent mobile-first product for discovering cultural events and managing ticketing experiences in Abidjan and, eventually, West Africa.", "The public prototype is the active functional reference; it is not presented as a launched marketplace with users or processed payments."],
-    "data": ["The current prototype uses curated demonstration content embedded in the front-end experience.", "No user analytics, transaction dataset or production customer records are claimed."],
-    "architecture": ["Curated event content", "Mobile-first discovery interface", "Event and artist detail views", "Creator publishing mode", "Ticket-type configuration", "Responsive public prototype"],
-    "methodology": ["Iterative product design focuses on visual discovery, cultural context, touch-first navigation, accessibility and creator workflow clarity.", "The current implementation is HTML, CSS and JavaScript. Next.js, database, authentication, storage and payment integrations remain planned architecture."],
-    "results": ["The prototype combines discovery, artist context, mapping and creator publishing in one navigable experience.", "Multiple ticket types, flyer upload and live event preview are represented in the public interface."],
-    "validation": ["Validation is currently prototype-level visual and functional testing across responsive layouts.", "Production reliability, payment security, authentication and market adoption have not been validated."],
-    "implications": ["The next milestone is to convert the public prototype into a tested production architecture while preserving its distinctive discovery experience."],
-    "limitations": ["Active development; not a production marketplace.", "Authentication, persistent data and payments are planned rather than complete.", "No usage, sales or adoption claims are made."],
-    "gallery": [{"src":"./assets/kova-dashboard.png","alt":"KOVA event discovery prototype","caption":"Current public event-discovery and cultural interface."}],
-    "resources": [{"label":"Live prototype","href":"https://donovankore.github.io/kova-event-discovery-platform/","type":"live"},{"label":"GitHub repository","href":"https://github.com/donovankore/kova-event-discovery-platform","type":"code"}]
+    "keywords": [
+      "KOVA",
+      "Abidjan",
+      "events",
+      "ticketing",
+      "mobile-first",
+      "creator tools",
+      "prototype"
+    ],
+    "context": [
+      "KOVA is an independent mobile-first product for discovering cultural events and managing ticketing experiences in Abidjan and, eventually, West Africa.",
+      "The public prototype is the active functional reference; it is not presented as a launched marketplace with users or processed payments."
+    ],
+    "data": [
+      "The current prototype uses curated demonstration content embedded in the front-end experience.",
+      "No user analytics, transaction dataset or production customer records are claimed."
+    ],
+    "architecture": [
+      "Curated event content",
+      "Mobile-first discovery interface",
+      "Event and artist detail views",
+      "Creator publishing mode",
+      "Ticket-type configuration",
+      "Responsive public prototype"
+    ],
+    "methodology": [
+      "Iterative product design focuses on visual discovery, cultural context, touch-first navigation, accessibility and creator workflow clarity.",
+      "The current implementation is HTML, CSS and JavaScript. Next.js, database, authentication, storage and payment integrations remain planned architecture."
+    ],
+    "results": [
+      "The prototype combines discovery, artist context, mapping and creator publishing in one navigable experience.",
+      "Multiple ticket types, flyer upload and live event preview are represented in the public interface."
+    ],
+    "validation": [
+      "Validation is currently prototype-level visual and functional testing across responsive layouts.",
+      "Production reliability, payment security, authentication and market adoption have not been validated."
+    ],
+    "implications": [
+      "The next milestone is to convert the public prototype into a tested production architecture while preserving its distinctive discovery experience."
+    ],
+    "limitations": [
+      "Active development; not a production marketplace.",
+      "Authentication, persistent data and payments are planned rather than complete.",
+      "No usage, sales or adoption claims are made."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/kova-dashboard.png",
+        "alt": "KOVA event discovery prototype",
+        "caption": "Current public event-discovery and cultural interface."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Live prototype",
+        "href": "https://donovankore.github.io/kova-event-discovery-platform/",
+        "type": "live"
+      },
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/donovankore/kova-event-discovery-platform",
+        "type": "code"
+      }
+    ]
   }
 ]

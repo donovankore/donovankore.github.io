@@ -633,6 +633,81 @@ footer a:hover:after,
   min-height: 78vh;
   margin-bottom: 9rem;
 }
+.more-pricing {
+  position: relative;
+  min-height: 95vh !important;
+  overflow: hidden;
+  background: #07130d;
+  color: #f2efe6;
+}
+.more-pricing-photo {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+}
+.more-pricing-photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 16, 10, 0.96) 0 38%,
+      rgba(5, 16, 10, 0.28) 72%
+    ),
+    linear-gradient(0deg, #07130d 0, transparent 38%);
+}
+.more-pricing-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: saturate(0.68) contrast(1.12);
+}
+.more-pricing-copy {
+  position: relative;
+  z-index: 2;
+  width: min(48rem, 62%);
+  padding: clamp(2rem, 5vw, 6rem);
+}
+.more-pricing-copy > span {
+  color: #c6ff32;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.more-pricing h3 {
+  margin: clamp(4rem, 9vw, 8rem) 0 2rem;
+  color: #f2efe6;
+  font-size: clamp(4.2rem, 10vw, 11rem);
+  line-height: 0.78;
+  letter-spacing: -0.085em;
+}
+.more-pricing p {
+  max-width: 490px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.more-pricing .project-cta {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  border-color: #c6ff32;
+  color: #c6ff32;
+}
+.more-pricing-evidence {
+  position: absolute !important;
+  z-index: 3;
+  right: clamp(1rem, 4vw, 4rem);
+  bottom: clamp(1rem, 4vw, 4rem);
+  width: min(58vw, 930px) !important;
+  border: 1px solid rgba(198, 255, 50, 0.55);
+  box-shadow: 0 25px 75px rgba(0, 0, 0, 0.5);
+}
+.more-pricing-evidence img {
+  display: block;
+  width: 100%;
+}
 .more-fpa {
   background: #d5d7d7;
   color: #151515;
@@ -902,6 +977,10 @@ footer a:hover:after,
 .work-row.supply:hover {
   background: #733a24;
 }
+.work-row.pricing:hover {
+  background: #10281a;
+  color: #f2efe6;
+}
 .work-row.fpa:hover {
   background: #d5d7d7;
   color: #111;
@@ -943,6 +1022,11 @@ footer a:hover:after,
   --case-bg: #733a24;
   --case-fg: #f4e8d9;
   --case-accent: #d59a67;
+}
+.case-pricing {
+  --case-bg: #07130d;
+  --case-fg: #f2efe6;
+  --case-accent: #c6ff32;
 }
 .case-fpa {
   --case-bg: #d5d7d7;
@@ -1188,6 +1272,27 @@ footer a:hover:after,
   gap: 1rem;
   align-items: center;
   margin: 1rem 0;
+}
+.pricing-bars {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.pricing-bars label {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.7fr) minmax(120px, 2fr) 74px;
+  gap: 0.8rem;
+  align-items: center;
+}
+.pricing-bars i {
+  display: block;
+  height: 12px;
+  min-width: 3px;
+  background: var(--case-accent);
+}
+.pricing-bars b {
+  color: var(--case-accent);
+  text-align: right;
 }
 .fpa-bridge i {
   height: 20px;
@@ -1511,6 +1616,7 @@ footer small {
     grid-template-columns: 1fr;
   }
   .more-fpa,
+  .more-pricing,
   .more-amazon,
   .about-strip {
     grid-template-columns: 1fr;
@@ -1520,6 +1626,15 @@ footer small {
   }
   .more-fpa {
     min-height: 85vh !important;
+  }
+  .more-pricing {
+    min-height: 92vh !important;
+  }
+  .more-pricing-copy {
+    width: 80%;
+  }
+  .more-pricing-evidence {
+    width: 72vw;
   }
   .more-amazon {
     padding-top: 6rem;
@@ -1724,8 +1839,34 @@ footer small {
     font-size: clamp(3rem, 12vw, 5rem);
   }
   .more-fpa,
+  .more-pricing,
   .more-amazon {
     padding: 2rem;
+  }
+  .more-pricing {
+    padding: 0;
+  }
+  .more-pricing-photo:after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 16, 10, 0.9) 0 48%,
+        rgba(5, 16, 10, 0.24) 72%
+      ),
+      linear-gradient(0deg, #07130d 0, transparent 46%);
+  }
+  .more-pricing-copy {
+    width: 100%;
+    padding: 2rem;
+  }
+  .more-pricing h3 {
+    margin-top: 4rem;
+    font-size: clamp(4.1rem, 19vw, 6rem);
+  }
+  .more-pricing-evidence {
+    right: 1rem;
+    bottom: 1rem;
+    width: calc(100% - 2rem);
   }
   .more-fpa h3 {
     font-size: 6rem;
@@ -4169,7 +4310,11 @@ img[loading="lazy"] {
   scroll-margin-top: 74px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 9%, rgba(198, 255, 50, 0.1), transparent 28rem),
+    radial-gradient(
+      circle at 82% 9%,
+      rgba(198, 255, 50, 0.1),
+      transparent 28rem
+    ),
     #0a0a0a;
   color: #f2f0e9;
   padding: clamp(7rem, 11vw, 12rem) var(--pad);
@@ -4350,8 +4495,7 @@ img[loading="lazy"] {
   scroll-margin-top: 74px;
   border-top: 1px solid var(--signal);
   background:
-    linear-gradient(135deg, rgba(198, 255, 50, 0.08), transparent 38%),
-    #080808;
+    linear-gradient(135deg, rgba(198, 255, 50, 0.08), transparent 38%), #080808;
 }
 .work-entry-marker {
   align-self: start;
@@ -4511,7 +4655,9 @@ img[loading="lazy"] {
     opacity: 0;
     pointer-events: none;
     transform: translateY(12px) scale(0.94);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
   }
   .mobile-scroll-nav.is-visible {
     opacity: 1;

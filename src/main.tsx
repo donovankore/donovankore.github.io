@@ -32,6 +32,7 @@ type Project = {
     | "airline"
     | "sba"
     | "supply"
+    | "pricing"
     | "fpa"
     | "amazon"
     | "kova";
@@ -368,8 +369,58 @@ const projects: Project[] = [
     live: "https://donovankore.github.io/Supply-Chain-Profitability-Control-Tower/",
   },
   {
-    slug: "fpa-saas-forecast",
+    slug: "pricing-margin-intelligence",
     index: "07",
+    title: "Pricing & Margin Intelligence",
+    shortTitle: "Pricing & Margin",
+    discipline: "Commercial strategy · Revenue analytics",
+    year: "2026 · Synthetic",
+    variant: "pricing",
+    image: "./assets/pricing-operations.jpg",
+    evidence: "./assets/pricing-dashboard.png",
+    alt: "Green barcode scanner in a controlled commercial operations setting",
+    question:
+      "Where is commercial discounting eroding contribution margin, and which accounts or product families should Finance and Revenue Operations review first?",
+    summary:
+      "An auditable pricing-control system connecting realized discount, product cost, freight, customer profitability and a controlled recovery scenario.",
+    metrics: [
+      { value: "48,000", label: "validated order lines" },
+      { value: "34.4%", label: "contribution margin" },
+      {
+        value: "$1.38M",
+        label: "modeled recovery",
+        note: "synthetic scenario",
+      },
+    ],
+    sources: [
+      "Deterministic synthetic order-line generator",
+      "Documented segment guardrails and cost definitions",
+    ],
+    methodology: [
+      "Realized-price and contribution-margin construction",
+      "Segment-specific discount guardrails",
+      "Price-volume-mix decomposition",
+      "Ranked commercial review queue",
+    ],
+    findings: [
+      "40.2% of synthetic revenue sits on lines above the stated discount guardrail.",
+      "The Partner channel and Automation category carry the largest modeled recovery opportunity.",
+      "The conservative 55% recovery case sizes $1.38M for review—not guaranteed savings.",
+    ],
+    limitations: [
+      "All organizations, prices, costs and transactions are synthetic.",
+      "The scenario excludes demand elasticity, churn and competitive response.",
+      "The output prioritizes analyst review; it does not automate price changes.",
+    ],
+    technologies:
+      "Python · Commercial analytics · Price-volume-mix · Automated testing",
+    repo: "https://github.com/donovankore/pricing-margin-intelligence",
+    live: "https://donovankore.com/pricing-margin-intelligence/",
+    status: "Synthetic-data case study",
+  },
+  {
+    slug: "fpa-saas-forecast",
+    index: "08",
     title: "FP&A SaaS Budget, Forecast & Variance",
     shortTitle: "FP&A SaaS",
     discipline: "FP&A · Driver-based planning",
@@ -410,7 +461,7 @@ const projects: Project[] = [
   },
   {
     slug: "amazon-sales-analysis",
-    index: "08",
+    index: "09",
     title: "Amazon Sales Analysis",
     shortTitle: "Sales Analysis",
     discipline: "Commercial analytics · Excel",
@@ -452,7 +503,7 @@ const projects: Project[] = [
   },
   {
     slug: "kova-event-platform",
-    index: "09",
+    index: "10",
     title: "KOVA Event Discovery & Ticketing",
     shortTitle: "KOVA",
     discipline: "Product design · Front-end development",
@@ -509,6 +560,7 @@ const capabilityGroups = [
       "Forecast economics, isolate operating drivers and make scenario tradeoffs reviewable.",
     methods: "FP&A · forecasting · variance analysis · unit economics",
     projects: [
+      "pricing-margin-intelligence",
       "fpa-saas-forecast",
       "airline-strategic-finance",
       "sba-lending-strategy",
@@ -548,7 +600,11 @@ const capabilityGroups = [
       "Reveal demand patterns and translate them into usable product and commercial decisions.",
     methods:
       "Revenue analysis · segmentation · product UX · executive reporting",
-    projects: ["amazon-sales-analysis", "kova-event-platform"],
+    projects: [
+      "pricing-margin-intelligence",
+      "amazon-sales-analysis",
+      "kova-event-platform",
+    ],
   },
 ];
 
@@ -563,6 +619,7 @@ function studioRouteFor(project: Project) {
     "sba-lending-strategy",
     "bank-financial-health",
     "consumer-financial-stress",
+    "pricing-margin-intelligence",
   ]);
   return financeProjects.has(project.slug)
     ? { href: "#/lab/finance", label: "Financial Intelligence" }
@@ -1353,14 +1410,53 @@ function MoreWork() {
       <div className="more-heading">
         <span>Additional selected work</span>
         <h2>
-          Three more systems.
+          Four more systems.
           <br />
-          Three different questions.
+          Four different questions.
         </h2>
       </div>
+      <article className="more-pricing">
+        <a
+          className="more-pricing-photo"
+          href="#/work/pricing-margin-intelligence"
+          aria-label="Explore Pricing and Margin Intelligence"
+        >
+          <img
+            src="./assets/pricing-operations.jpg"
+            alt="Green barcode scanner in a controlled commercial operations setting"
+            loading="lazy"
+          />
+        </a>
+        <div className="more-pricing-copy">
+          <span>07 · Commercial strategy</span>
+          <h3>
+            PRICING
+            <br />
+            &amp; MARGIN
+          </h3>
+          <p>
+            Trace discount leakage, customer profitability and the
+            price-volume-mix bridge before changing a commercial policy.
+          </p>
+          <a className="project-cta" href="#/work/pricing-margin-intelligence">
+            Explore case study
+          </a>
+        </div>
+        <a
+          className="more-pricing-evidence"
+          href="#/work/pricing-margin-intelligence"
+          aria-label="Explore the Pricing and Margin dashboard"
+        >
+          <img
+            src="./assets/pricing-dashboard.png"
+            alt="Pricing and margin executive dashboard"
+            loading="lazy"
+          />
+        </a>
+      </article>
       <article className="more-fpa">
         <div>
-          <span>07 · FP&A</span>
+          <span>08 · FP&A</span>
           <h3>$440K</h3>
           <p>
             Revenue gap traced through customers, churn, pricing, margin,
@@ -1391,7 +1487,7 @@ function MoreWork() {
           />
         </a>
         <div>
-          <span>08 · Commercial analytics</span>
+          <span>09 · Commercial analytics</span>
           <h3>
             50K+
             <br />
@@ -1425,7 +1521,7 @@ function MoreWork() {
           />
         </a>
         <div>
-          <span>09 · Active product</span>
+          <span>10 · Active product</span>
           <h3>KOVA</h3>
           <p>Event discovery, culture and creator publishing for Abidjan.</p>
           <a className="project-cta" href="#/work/kova-event-platform">
@@ -1690,6 +1786,30 @@ function InteractiveEvidence({ project }: { project: Project }) {
           </strong>
         </div>
         <small>Synthetic-data scenario—not realized savings.</small>
+      </div>
+    );
+  if (project.variant === "pricing")
+    return (
+      <div className="evidence-interactive pricing-evidence">
+        <p>Modeled recovery by product category</p>
+        <div className="pricing-bars">
+          {[
+            ["Automation", 646.9, 100],
+            ["Electrical", 377.3, 58.3],
+            ["Maintenance", 237.2, 36.7],
+            ["Safety", 123.3, 19.1],
+          ].map(([label, value, width]) => (
+            <label key={label}>
+              <span>{label}</span>
+              <i style={{ width: `${width}%` }} />
+              <b>${value}K</b>
+            </label>
+          ))}
+        </div>
+        <small>
+          Synthetic 55% recovery scenario on excess discount only—not realized
+          savings.
+        </small>
       </div>
     );
   if (project.variant === "fpa")
