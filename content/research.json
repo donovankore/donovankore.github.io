@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "brvm-market-screen-validation",
+    "title": "BRVM Four-Factor Market Screen: Historical Validation",
+    "abstract": "An independent analytical study testing whether a transparent valuation, income, liquidity and price-resilience screen separated subsequent three-month price returns across BRVM-listed equities.",
+    "authors": ["Jean Michel Donovan Kore"],
+    "releaseDate": "2026-10-13",
+    "version": "1.0",
+    "discipline": "Financial analytics",
+    "keywords": ["BRVM", "equity screening", "historical validation", "West Africa"],
+    "status": "Independent analytical study",
+    "methodology": "Cross-sectional factor ranking across 43 historical dates followed by forward three-month price-return quartile comparison.",
+    "findings": "The top score quartile returned 6.01% on average versus 7.64% for the bottom quartile. The screen did not validate as a stand-alone short-term trading rule.",
+    "limitations": "Price returns exclude dividends and transaction costs; the extracted bulletin universe does not establish a survivorship-adjusted production backtest.",
+    "relatedProject": "brvm-market-intelligence",
+    "repository": "https://github.com/donovankore/brvm-market-intelligence",
+    "dataset": "https://bfin.brvm.org/boc.aspx",
+    "documents": []
+  }
+]

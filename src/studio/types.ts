@@ -1,0 +1,15 @@
+export type CellValue=string|number|boolean|Date|null;
+export type ColumnType='number'|'text'|'boolean'|'date'|'mixed'|'empty';
+export type DataRow=Record<string,CellValue>;
+export type StudioDataset={name:string;columns:string[];rows:DataRow[];originalRows:DataRow[];fileSize:number;sheetName?:string};
+export type NumericStats={count:number;sum:number;mean:number;median:number;min:number;max:number;range:number;variance:number;standardDeviation:number;q1:number;q3:number;iqr:number};
+export type ColumnProfile={name:string;type:ColumnType;missing:number;unique:number;numeric?:NumericStats;topValues?:Array<{value:string;count:number}>;earliest?:string;latest?:string;invalidDates?:number};
+export type DatasetProfile={rows:number;columns:number;missing:number;duplicates:number;completeness:number;columnProfiles:ColumnProfile[]};
+export type CleaningEvent={id:string;label:string;affected:number;at:string};
+export type BaselineMode='revenue'|'unit';
+export type RevenueInputs={mode:'revenue';revenue:number;variableCosts:number;fixedCosts:number};
+export type UnitInputs={mode:'unit';units:number;price:number;variableCostPerUnit:number;fixedCosts:number};
+export type FinancialInputs=RevenueInputs|UnitInputs;
+export type FinancialResult={revenue:number;totalVariableCosts:number;fixedCosts:number;totalOperatingCosts:number;contributionMargin:number;contributionMarginRatio:number|null;operatingProfit:number;operatingMargin:number|null;contributionPerUnit:number|null;breakEvenUnits:number|null;breakEvenRevenue:number|null};
+export type Scenario={id:string;name:string;revenueGrowth:number;volumeGrowth:number;priceChange:number;variableCostChange:number;fixedCostChange:number};
+export type ProjectionRow={year:number;revenue:number;variableCosts:number;fixedCosts:number;operatingProfit:number;operatingMargin:number|null;cumulativeProfit:number};

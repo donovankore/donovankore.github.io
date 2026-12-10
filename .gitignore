@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.portfolio-cache/
+reports/
+screenshots/
+.openai/
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
