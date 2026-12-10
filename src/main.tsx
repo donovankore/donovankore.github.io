@@ -1424,7 +1424,8 @@ function MoreWork() {
           <img
             src="./assets/pricing-operations.jpg"
             alt="Green barcode scanner in a controlled commercial operations setting"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
           />
         </a>
         <div className="more-pricing-copy">
@@ -1450,7 +1451,8 @@ function MoreWork() {
           <img
             src="./assets/pricing-dashboard.png"
             alt="Pricing and margin executive dashboard"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
           />
         </a>
       </article>
