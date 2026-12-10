@@ -2,7 +2,7 @@
 
 A cinematic editorial portfolio and decision-intelligence platform built with React, TypeScript, GSAP and browser-native analytical tools.
 
-**Live site:** [donovankore.github.io](https://donovankore.github.io/)
+**Live site:** [donovankore.com](https://donovankore.com/)
 
 ## Local development
 
