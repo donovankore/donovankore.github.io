@@ -643,7 +643,7 @@ footer a:hover:after,
 .more-pricing-photo {
   position: absolute !important;
   inset: 0 0 0 auto;
-  width: 64% !important;
+  width: 62% !important;
   height: 100%;
   overflow: hidden;
   background: #102419;
@@ -661,14 +661,16 @@ footer a:hover:after,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 54%;
+  object-position: 58% 54%;
   filter: saturate(0.82) contrast(1.08);
+  transform: scale(1.1);
+  transform-origin: 62% 54%;
 }
 .more-pricing-copy {
   position: relative;
   z-index: 2;
-  width: min(44rem, 50%);
-  padding: clamp(2rem, 5vw, 6rem);
+  width: min(42rem, 42%);
+  padding: clamp(2rem, 4vw, 4rem);
 }
 .more-pricing-copy > span {
   color: #c6ff32;
@@ -678,14 +680,15 @@ footer a:hover:after,
   text-transform: uppercase;
 }
 .more-pricing h3 {
-  margin: clamp(4rem, 9vw, 8rem) 0 2rem;
+  max-width: 100%;
+  margin: clamp(3rem, 6vw, 5rem) 0 1.75rem;
   color: #f2efe6;
-  font-size: clamp(4.2rem, 10vw, 11rem);
-  line-height: 0.78;
-  letter-spacing: -0.085em;
+  font-size: clamp(4.25rem, 6.8vw, 7.75rem);
+  line-height: 0.82;
+  letter-spacing: -0.075em;
 }
 .more-pricing p {
-  max-width: 490px;
+  max-width: 420px;
   font-size: 1.1rem;
   line-height: 1.5;
 }
@@ -698,9 +701,9 @@ footer a:hover:after,
 .more-pricing-evidence {
   position: absolute !important;
   z-index: 3;
-  right: clamp(1rem, 4vw, 4rem);
-  bottom: clamp(1rem, 4vw, 4rem);
-  width: min(38vw, 610px) !important;
+  right: clamp(1.5rem, 3vw, 3rem);
+  bottom: clamp(1.5rem, 3vw, 3rem);
+  width: min(34vw, 540px) !important;
   aspect-ratio: 32 / 21;
   overflow: hidden;
   background: #07130d;
@@ -1636,10 +1639,10 @@ footer small {
     min-height: 92vh !important;
   }
   .more-pricing-copy {
-    width: 52%;
+    width: 48%;
   }
   .more-pricing-evidence {
-    width: 44vw !important;
+    width: 42vw !important;
   }
   .more-amazon {
     padding-top: 6rem;
@@ -1860,6 +1863,9 @@ footer small {
     width: 100% !important;
     height: 58vh;
     min-height: 420px;
+  }
+  .more-pricing-photo img {
+    transform: none;
   }
   .more-pricing-photo:after {
     background: linear-gradient(0deg, #07130d 0, transparent 42%);
