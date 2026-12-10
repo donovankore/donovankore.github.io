@@ -7,8 +7,8 @@
   --black: #080808;
   --white: #f5f3ed;
   --line: rgba(255, 255, 255, 0.2);
-  --signal: #82b7ff;
-  --signal-ink: #07111f;
+  --signal: #c6ff32;
+  --signal-ink: #101508;
   --pad: clamp(1.25rem, 3vw, 3.5rem);
 }
 * {
@@ -4161,15 +4161,15 @@ img[loading="lazy"] {
   transform: translateY(-2px);
 }
 .hero-actions button:first-child:hover {
-  border-color: #d8e9ff;
-  background: #d8e9ff;
+  border-color: #ddff80;
+  background: #ddff80;
 }
 
 .home-studio {
   scroll-margin-top: 74px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 9%, rgba(130, 183, 255, 0.11), transparent 28rem),
+    radial-gradient(circle at 82% 9%, rgba(198, 255, 50, 0.1), transparent 28rem),
     #0a0a0a;
   color: #f2f0e9;
   padding: clamp(7rem, 11vw, 12rem) var(--pad);
@@ -4237,8 +4237,8 @@ img[loading="lazy"] {
 }
 .studio-overview-link:hover,
 .studio-specialties a:hover {
-  background: #d8e9ff;
-  border-color: #d8e9ff;
+  background: #ddff80;
+  border-color: #ddff80;
   color: var(--signal-ink);
   transform: translateY(-2px);
 }
@@ -4350,7 +4350,7 @@ img[loading="lazy"] {
   scroll-margin-top: 74px;
   border-top: 1px solid var(--signal);
   background:
-    linear-gradient(135deg, rgba(130, 183, 255, 0.09), transparent 38%),
+    linear-gradient(135deg, rgba(198, 255, 50, 0.08), transparent 38%),
     #080808;
 }
 .work-entry-marker {
@@ -4368,7 +4368,7 @@ img[loading="lazy"] {
 }
 .work-entry-marker p {
   margin: 0;
-  color: #b8cde8;
+  color: #c8d8a8;
 }
 
 .mobile-scroll-nav {
