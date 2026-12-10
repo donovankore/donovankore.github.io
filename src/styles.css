@@ -7,6 +7,8 @@
   --black: #080808;
   --white: #f5f3ed;
   --line: rgba(255, 255, 255, 0.2);
+  --signal: #82b7ff;
+  --signal-ink: #07111f;
   --pad: clamp(1.25rem, 3vw, 3.5rem);
 }
 * {
@@ -4151,20 +4153,24 @@ img[loading="lazy"] {
     transform 0.25s;
 }
 .hero-actions button:first-child {
-  background: #f4f2ed;
-  color: #080808;
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
 }
 .hero-actions button:hover {
   transform: translateY(-2px);
 }
 .hero-actions button:first-child:hover {
-  background: #fff;
+  border-color: #d8e9ff;
+  background: #d8e9ff;
 }
 
 .home-studio {
   scroll-margin-top: 74px;
   overflow: hidden;
-  background: #0a0a0a;
+  background:
+    radial-gradient(circle at 82% 9%, rgba(130, 183, 255, 0.11), transparent 28rem),
+    #0a0a0a;
   color: #f2f0e9;
   padding: clamp(7rem, 11vw, 12rem) var(--pad);
   border-top: 1px solid #272727;
@@ -4182,7 +4188,7 @@ img[loading="lazy"] {
 .studio-home-heading span,
 .studio-specialties > article > span {
   display: block;
-  color: #9b9b95;
+  color: var(--signal);
   font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -4197,6 +4203,7 @@ img[loading="lazy"] {
 .studio-home-heading h2 i {
   font-style: normal;
   font-weight: 300;
+  color: var(--signal);
 }
 .studio-home-heading p {
   font-size: 1.05rem;
@@ -4218,7 +4225,7 @@ img[loading="lazy"] {
   min-height: 48px;
   margin-top: 1.5rem;
   padding: 0.8rem 1rem;
-  border: 1px solid #8b8b86;
+  border: 1px solid var(--signal);
   font-size: 0.875rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -4230,8 +4237,9 @@ img[loading="lazy"] {
 }
 .studio-overview-link:hover,
 .studio-specialties a:hover {
-  background: #f2f0e9;
-  color: #090909;
+  background: #d8e9ff;
+  border-color: #d8e9ff;
+  color: var(--signal-ink);
   transform: translateY(-2px);
 }
 
@@ -4315,8 +4323,9 @@ img[loading="lazy"] {
 }
 .studio-specialties a {
   margin-top: 2rem;
-  border-color: #e8e6df;
-  color: #f2f0e9;
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
 }
 .studio-trust {
   display: grid;
@@ -4333,12 +4342,37 @@ img[loading="lazy"] {
 .studio-trust strong {
   display: block;
   margin-bottom: 0.35rem;
-  color: #f2f0e9;
+  color: var(--signal);
   font-size: 1.05rem;
 }
 .work-intro {
+  position: relative;
   scroll-margin-top: 74px;
-  border-top: 0;
+  border-top: 1px solid var(--signal);
+  background:
+    linear-gradient(135deg, rgba(130, 183, 255, 0.09), transparent 38%),
+    #080808;
+}
+.work-entry-marker {
+  align-self: start;
+}
+.work-entry-marker > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 1.25rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 800;
+}
+.work-entry-marker p {
+  margin: 0;
+  color: #b8cde8;
+}
+
+.mobile-scroll-nav {
+  display: none;
 }
 
 @media (max-width: 900px) {
@@ -4457,6 +4491,59 @@ img[loading="lazy"] {
   }
   .work-intro {
     scroll-margin-top: 62px;
+  }
+  .mobile-scroll-nav {
+    position: fixed;
+    z-index: 95;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(8, 8, 8, 0.88);
+    color: #f5f3ed;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.94);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .mobile-scroll-nav.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .mobile-scroll-nav svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .mobile-scroll-track,
+  .mobile-scroll-progress {
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .mobile-scroll-track {
+    stroke: rgba(255, 255, 255, 0.22);
+  }
+  .mobile-scroll-progress {
+    stroke: var(--signal);
+    transition: stroke-dashoffset 0.16s linear;
+  }
+  .mobile-scroll-nav span {
+    position: relative;
+    color: var(--signal);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 }
 

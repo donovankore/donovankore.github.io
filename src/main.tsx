@@ -726,6 +726,14 @@ function Header() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   useEffect(() => {
+    const closeOverlays = () => {
+      setOpen(false);
+      setSearchOpen(false);
+    };
+    addEventListener("hashchange", closeOverlays);
+    return () => removeEventListener("hashchange", closeOverlays);
+  }, []);
+  useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const editing = target?.matches(
@@ -869,6 +877,83 @@ function Hero() {
   );
 }
 
+function MobileScrollNavigator() {
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const available = Math.max(
+          0,
+          document.documentElement.scrollHeight - innerHeight,
+        );
+        const nextProgress = available ? Math.min(1, scrollY / available) : 0;
+        setProgress(nextProgress);
+        setVisible(scrollY > 48 && available > innerHeight * 0.35);
+        setAtEnd(
+          available > 0 &&
+            available - scrollY < Math.min(220, innerHeight * 0.28),
+        );
+      });
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", update);
+      removeEventListener("resize", update);
+    };
+  }, []);
+
+  const move = () => {
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    if (atEnd) {
+      scrollTo({ top: 0, behavior });
+      return;
+    }
+    const current = scrollY + innerHeight * 0.28;
+    const stops = Array.from(
+      document.querySelectorAll<HTMLElement>("main > section, footer"),
+    );
+    const next = stops.find((stop) => stop.offsetTop > current + 24);
+    if (next) {
+      next.scrollIntoView({ behavior, block: "start" });
+      return;
+    }
+    scrollTo({ top: document.documentElement.scrollHeight, behavior });
+  };
+
+  return (
+    <button
+      className={`mobile-scroll-nav${visible ? " is-visible" : ""}`}
+      type="button"
+      onClick={move}
+      aria-label={atEnd ? "Return to the top" : "Go to the next section"}
+    >
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle className="mobile-scroll-track" cx="24" cy="24" r="21" />
+        <circle
+          className="mobile-scroll-progress"
+          cx="24"
+          cy="24"
+          r="21"
+          pathLength="1"
+          strokeDasharray="1"
+          strokeDashoffset={1 - progress}
+        />
+      </svg>
+      <span>{atEnd ? "Top" : "Next"}</span>
+    </button>
+  );
+}
+
 function StudioShowcase() {
   return (
     <section
@@ -985,6 +1070,7 @@ function useHomeMotion(root: React.RefObject<HTMLElement | null>) {
         ease: "power3.out",
         scrollTrigger: { trigger: ".studio-product-canvas", start: "top 78%" },
       });
+      const allowParallax = matchMedia("(min-width: 769px)").matches;
       gsap.utils.toArray<HTMLElement>(".project-scene").forEach((scene) => {
         const title = scene.querySelector(".scene-title");
         const image = scene.querySelector(".scene-photo img");
@@ -996,7 +1082,7 @@ function useHomeMotion(root: React.RefObject<HTMLElement | null>) {
             ease: "power3.out",
             scrollTrigger: { trigger: scene, start: "top 72%" },
           });
-        if (image)
+        if (image && allowParallax)
           gsap.fromTo(
             image,
             { scale: 1.08, yPercent: -2 },
@@ -1369,7 +1455,10 @@ function Home() {
       <Hero />
       <StudioShowcase />
       <section className="manifesto work-intro" id="selected-work">
-        <p>Work — finance, markets, operations and strategy.</p>
+        <div className="work-entry-marker">
+          <span>Selected portfolio</span>
+          <p>Finance, markets, operations and strategy.</p>
+        </div>
         <h2>
           Start with the decision.
           <br />
@@ -2590,6 +2679,7 @@ function App() {
       <div id="main-content">
         <Suspense fallback={<StudioLoading />}>{page}</Suspense>
       </div>
+      {!route.startsWith("/lab") && <MobileScrollNavigator key={route} />}
       <Footer />
     </>
   );
