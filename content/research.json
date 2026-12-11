@@ -1,20 +1,53 @@
 [
   {
-    "slug": "brvm-market-screen-validation",
-    "title": "BRVM Four-Factor Market Screen: Historical Validation",
-    "abstract": "An independent analytical study testing whether a transparent valuation, income, liquidity and price-resilience screen separated subsequent three-month price returns across BRVM-listed equities.",
+    "slug": "brvm-multifactor-working-paper-001",
+    "title": "Can a Transparent Multi-Factor Score Rank Future Returns on the BRVM?",
+    "subtitle": "Evidence from Official Month-End Bulletins, 2022–2026",
+    "abstract": "This independent working paper tests whether a transparent valuation, income, liquidity and price-resilience score ranked future price returns across BRVM-listed equities. The result is deliberately unpolished: the highest-ranked quartile did not outperform, and dependence-aware inference does not support a predictive claim.",
     "authors": ["Jean Michel Donovan Kore"],
-    "releaseDate": "2026-10-13",
+    "releaseDate": "2026-12-11",
     "version": "1.0",
     "discipline": "Financial analytics",
     "keywords": ["BRVM", "equity screening", "historical validation", "West Africa"],
-    "status": "Independent analytical study",
-    "methodology": "Cross-sectional factor ranking across 43 historical dates followed by forward three-month price-return quartile comparison.",
-    "findings": "The top score quartile returned 6.01% on average versus 7.64% for the bottom quartile. The screen did not validate as a stand-alone short-term trading rule.",
-    "limitations": "Price returns exclude dividends and transaction costs; the extracted bulletin universe does not establish a survivorship-adjusted production backtest.",
+    "status": "Draft for author review · Not peer reviewed",
+    "methodology": "Point-in-time cross-sectional ranking across 58 official bulletins, exact one-, three- and six-month forward price returns, Newey–West HAC inference, moving-block bootstrap, information coefficients and nine sensitivity specifications.",
+    "findings": "The legacy three-month test returned 6.01% for the top quartile and 7.64% for the bottom quartile. The stricter reconstructed spread was −2.38 percentage points (HAC p = .273; 95% interval −6.65 to +1.88). The evidence does not validate the score as an alpha model.",
+    "limitations": "Price-only returns exclude dividends and full corporate-action adjustments; historical investable weights, bid–ask spreads and a survivorship-free delisting history are unavailable.",
     "relatedProject": "brvm-market-intelligence",
     "repository": "https://github.com/donovankore/brvm-market-intelligence",
     "dataset": "https://bfin.brvm.org/boc.aspx",
-    "documents": []
+    "citation": "Kore, J. M. D. (2026). Can a transparent multi-factor score rank future returns on the BRVM? Independent Working Paper 001, Version 1.0, draft for author review.",
+    "sample": [
+      ["Official bulletins", "58"],
+      ["Issuer-month observations", "2,693"],
+      ["Unique tickers", "50"],
+      ["Primary formation dates", "43"]
+    ],
+    "results": [
+      ["Legacy three-month spread", "−1.63 pp"],
+      ["Reconstructed spread", "−2.38 pp"],
+      ["HAC p-value", ".273"],
+      ["HAC 95% interval", "−6.65 to +1.88 pp"]
+    ],
+    "contributions": [
+      "Transforms official frontier-market bulletins into a traceable point-in-time panel.",
+      "Separates investability screening from unsupported return-prediction claims.",
+      "Preserves a negative result across overlapping-horizon inference and sensitivity tests.",
+      "Provides a deterministic research package that can be extended prospectively."
+    ],
+    "researchLimitations": [
+      "The dependent variable is a price return, not a dividend-inclusive total return.",
+      "The sample contains only 43 principal three-month formation dates.",
+      "Equal weighting is used because historical market-capitalisation and free-float weights are unavailable.",
+      "Trading depth is a low-frequency proxy, not an executable bid–ask cost measure."
+    ],
+    "figures": [
+      {"src": "./assets/research/brvm-quartile-returns.png", "alt": "Mean three-month BRVM price return by score quartile", "caption": "The score quartiles did not rank subsequent price returns."},
+      {"src": "./assets/research/brvm-sensitivity.png", "alt": "Forest plot of BRVM sensitivity estimates", "caption": "Every defensible three-month specification has a confidence interval crossing zero."},
+      {"src": "./assets/research/brvm-coverage.png", "alt": "BRVM bulletin issuer coverage over time", "caption": "Coverage remains stable across 58 official month-end bulletins."}
+    ],
+    "documents": [
+      {"label": "Read author-review PDF", "format": "PDF · 26 pages", "path": "./files/research/brvm-working-paper-001-draft.pdf"}
+    ]
   }
 ]

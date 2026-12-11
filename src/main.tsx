@@ -73,6 +73,7 @@ type ProjectDetail = {
 type ResearchEntry = {
   slug: string;
   title: string;
+  subtitle?: string;
   abstract: string;
   authors: string[];
   releaseDate: string;
@@ -86,6 +87,12 @@ type ResearchEntry = {
   relatedProject: string;
   repository: string;
   dataset?: string;
+  citation?: string;
+  sample?: string[][];
+  results?: string[][];
+  contributions?: string[];
+  researchLimitations?: string[];
+  figures?: { src: string; alt: string; caption: string }[];
   documents: { label: string; format: string; path: string }[];
 };
 const projectDetails = new Map(
@@ -2537,6 +2544,9 @@ function Research() {
               </div>
             </dl>
             <div className="research-links">
+              <a className="research-primary-link" href={`#/research/${entry.slug}`}>
+                Read publication
+              </a>
               <a href={`#/work/${entry.relatedProject}`}>
                 Read connected case study
               </a>
@@ -2548,6 +2558,11 @@ function Research() {
                   Source dataset
                 </a>
               )}
+              {entry.documents.map((document) => (
+                <a key={document.path} href={document.path} target="_blank" rel="noreferrer">
+                  {document.label}
+                </a>
+              ))}
             </div>
           </article>
         ))}
@@ -2585,6 +2600,106 @@ function Research() {
           supplementary files and genuine publication links—without
           manufacturing placeholder research.
         </h2>
+      </section>
+    </main>
+  );
+}
+function ResearchPublication({ entry }: { entry: ResearchEntry }) {
+  const [copied, setCopied] = useState(false);
+  const copyCitation = async () => {
+    if (!entry.citation) return;
+    await navigator.clipboard.writeText(entry.citation);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
+  return (
+    <main className="publication-page">
+      <section className="publication-hero">
+        <div className="publication-kicker">
+          <span>Independent Working Paper 001</span>
+          <span>Version {entry.version} · {entry.releaseDate}</span>
+        </div>
+        <p className="publication-status">{entry.status}</p>
+        <h1>{entry.title}</h1>
+        {entry.subtitle && <p className="publication-subtitle">{entry.subtitle}</p>}
+        <div className="publication-byline">
+          <p>{entry.authors.join(", ")}</p>
+          <p>MSc Business Analytics · Independent Researcher</p>
+        </div>
+        <div className="publication-actions">
+          {entry.documents.map((document) => (
+            <a key={document.path} href={document.path} target="_blank" rel="noreferrer">
+              {document.label}<small>{document.format}</small>
+            </a>
+          ))}
+          <a href={entry.repository} target="_blank" rel="noreferrer">
+            Reproduce the analysis<small>Code · data · tests</small>
+          </a>
+        </div>
+      </section>
+
+      <section className="publication-claim">
+        <span>Central finding</span>
+        <h2>The score organizes research. It did not predict higher returns.</h2>
+        <p>{entry.findings}</p>
+      </section>
+
+      <section className="publication-metrics">
+        <div>
+          <span>Evidence base</span>
+          {(entry.sample || []).map(([label, value]) => (
+            <p key={label}><strong>{value}</strong>{label}</p>
+          ))}
+        </div>
+        <div>
+          <span>Validation result</span>
+          {(entry.results || []).map(([label, value]) => (
+            <p key={label}><strong>{value}</strong>{label}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="publication-abstract">
+        <span>Abstract</span>
+        <p>{entry.abstract}</p>
+      </section>
+
+      {(entry.figures || []).map((figure, index) => (
+        <figure className={`publication-figure publication-figure-${index + 1}`} key={figure.src}>
+          <div><span>Figure {index + 1}</span><span>Empirical evidence</span></div>
+          <img src={figure.src} alt={figure.alt} />
+          <figcaption>{figure.caption}</figcaption>
+        </figure>
+      ))}
+
+      <section className="publication-two-column">
+        <article>
+          <span>What this work contributes</span>
+          <ol>
+            {(entry.contributions || []).map((item) => <li key={item}>{item}</li>)}
+          </ol>
+        </article>
+        <article>
+          <span>What the evidence cannot claim</span>
+          <ol>
+            {(entry.researchLimitations || []).map((item) => <li key={item}>{item}</li>)}
+          </ol>
+        </article>
+      </section>
+
+      <section className="publication-method">
+        <span>Method in one paragraph</span>
+        <p>{entry.methodology}</p>
+        <div>
+          <a href={`#/work/${entry.relatedProject}`}>Explore connected case study</a>
+          <a href={entry.dataset} target="_blank" rel="noreferrer">Inspect official source data</a>
+        </div>
+      </section>
+
+      <section className="publication-citation">
+        <span>Cite this working paper</span>
+        <p>{entry.citation}</p>
+        <button type="button" onClick={copyCitation}>{copied ? "Citation copied" : "Copy citation"}</button>
       </section>
     </main>
   );
@@ -2781,6 +2896,10 @@ function App() {
     if (route === "/recruiter") return <RecruiterView />;
     if (route === "/about") return <About />;
     if (route === "/research") return <Research />;
+    if (route.startsWith("/research/")) {
+      const entry = (researchRegistry as ResearchEntry[]).find((item) => item.slug === route.split("/")[2]);
+      return entry ? <ResearchPublication entry={entry} /> : <NotFound />;
+    }
     if (route === "/lab") return <StudioLanding />;
     if (route === "/lab/data") return <DataWorkspace />;
     if (route === "/lab/finance") return <FinancialWorkspace />;
