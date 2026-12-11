@@ -9,14 +9,14 @@
     "version": "1.0",
     "discipline": "Financial analytics",
     "keywords": ["BRVM", "equity screening", "historical validation", "West Africa"],
-    "status": "Draft for author review · Not peer reviewed",
+    "status": "Published working paper · Not peer reviewed",
     "methodology": "Point-in-time cross-sectional ranking across 58 official bulletins, exact one-, three- and six-month forward price returns, Newey–West HAC inference, moving-block bootstrap, information coefficients and nine sensitivity specifications.",
     "findings": "The legacy three-month test returned 6.01% for the top quartile and 7.64% for the bottom quartile. The stricter reconstructed spread was −2.38 percentage points (HAC p = .273; 95% interval −6.65 to +1.88). The evidence does not validate the score as an alpha model.",
     "limitations": "Price-only returns exclude dividends and full corporate-action adjustments; historical investable weights, bid–ask spreads and a survivorship-free delisting history are unavailable.",
     "relatedProject": "brvm-market-intelligence",
     "repository": "https://github.com/donovankore/brvm-market-intelligence",
     "dataset": "https://bfin.brvm.org/boc.aspx",
-    "citation": "Kore, J. M. D. (2026). Can a transparent multi-factor score rank future returns on the BRVM? Independent Working Paper 001, Version 1.0, draft for author review.",
+    "citation": "Kore, J. M. D. (2026). Can a transparent multi-factor score rank future returns on the BRVM? Independent Working Paper 001, Version 1.0.",
     "sample": [
       ["Official bulletins", "58"],
       ["Issuer-month observations", "2,693"],
@@ -47,7 +47,7 @@
       {"src": "./assets/research/brvm-coverage.png", "alt": "BRVM bulletin issuer coverage over time", "caption": "Coverage remains stable across 58 official month-end bulletins."}
     ],
     "documents": [
-      {"label": "Read author-review PDF", "format": "PDF · 26 pages", "path": "./files/research/brvm-working-paper-001-draft.pdf"}
+      {"label": "Read working paper PDF", "format": "PDF · 25 pages", "path": "./files/research/brvm-working-paper-001-v1.0.pdf"}
     ]
   }
 ]
