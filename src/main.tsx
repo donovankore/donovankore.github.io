@@ -694,6 +694,18 @@ function GlobalSearch({ onClose }: { onClose: () => void }) {
         type: "Capability",
         keywords: capability.methods,
       })),
+      ...(researchRegistry as ResearchEntry[]).map((entry) => ({
+        title: entry.title,
+        description: entry.abstract,
+        href: `#/research/${entry.slug}`,
+        type: "Research",
+        keywords: [
+          entry.discipline,
+          entry.status,
+          entry.authors.join(" "),
+          ...entry.keywords,
+        ].join(" "),
+      })),
       {
         title: "Decision Intelligence Studio",
         description: "Browser-native data analysis and financial modeling.",

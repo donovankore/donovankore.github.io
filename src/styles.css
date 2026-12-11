@@ -4876,7 +4876,7 @@ img[loading="lazy"] {
   }
   .mobile-scroll-nav {
     position: fixed;
-    z-index: 95;
+    z-index: 250;
     right: max(0.8rem, env(safe-area-inset-right));
     bottom: max(1rem, env(safe-area-inset-bottom));
     width: 54px;
