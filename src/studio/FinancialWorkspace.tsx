@@ -1,4 +1,5 @@
 import { TargetPlanner } from "./StudioInsights";
+import ValuationPanel from "./ValuationPanel";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   applyScenario,
@@ -200,8 +201,12 @@ export default function FinancialWorkspace() {
           See the consequence.
         </h1>
         <p>
-          Transparent deterministic modeling. Scenarios are user-defined
-          assumptions—not predictions or investment recommendations.
+          Build a baseline, compare scenarios and test a project with your own assumptions.
+          <button className="val-jump" onClick={()=>{
+            const panel=document.getElementById("valuation");
+            panel?.focus({preventScroll:true});
+            panel?.scrollIntoView({block:"start"});
+          }}>Cash flow, DCF & risk</button>
         </p>
       </section>
       <nav className="workflow-rail finance-rail" aria-label="Financial workflow progress">
@@ -596,6 +601,7 @@ export default function FinancialWorkspace() {
           values approximate break-even. No probability distribution is implied.
         </p>
       </section>
+      <ValuationPanel input={input} scenarios={scenarios} active={active} setActive={setActive} years={years} setYears={setYears} currency={currency}/>
       <section className="studio-section export-grid">
         <div className="section-heading export-heading">
           <span>Decision pack</span>
@@ -606,7 +612,7 @@ export default function FinancialWorkspace() {
           </p>
         </div>
         <button className="primary-action" onClick={report}>
-          Download complete decision report
+          Download operating report
         </button>
         <button onClick={report}>Download printable HTML report</button>
         <button onClick={exportScenarios}>Download scenario CSV</button>

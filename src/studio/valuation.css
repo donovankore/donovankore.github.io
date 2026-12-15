@@ -1,0 +1,148 @@
+.studio-shell .workspace-heading .val-jump {
+  display: block;
+  margin-top: 18px;
+  border-radius: 32px;
+  background: var(--signal);
+  color: #102119;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 12px 20px;
+}
+.studio-shell .workspace-heading .val-jump:hover {
+  background: white;
+  color: #102119;
+}
+.valuation {
+  scroll-margin-top: 150px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.valuation:focus {
+  outline: none;
+}
+.valuation h2 {
+  max-width: 22ch;
+}
+.valuation p {
+  line-height: 1.55;
+  max-width: 70ch;
+}
+.val-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px 16px;
+  margin: 28px 0;
+}
+.val-grid label {
+  min-width: 0;
+  align-content: end;
+}
+.val-grid :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.valuation summary {
+  cursor: pointer;
+  padding: 20px 0;
+  font-weight: 600;
+}
+.valuation [role="alert"] {
+  padding: 18px;
+  background: #f5e2d6;
+  color: #762900;
+}
+.valuation .table-wrap {
+  overflow: auto;
+}
+.valuation table {
+  white-space: nowrap;
+}
+.valuation caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 16px;
+}
+.val-dcf {
+  margin: 52px 0;
+}
+.val-dcf > span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.valuation .target-result {
+  margin-top: 20px;
+}
+.val-dcf .target-result {
+  border-color: #c9c8c0;
+}
+.cash-plot > div {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 30%);
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+.cash-plot b {
+  text-align: right;
+}
+.cash-plot > div > div {
+  background: #ffffff18;
+}
+.cash-plot i {
+  display: block;
+  height: 10px;
+}
+@media (max-width: 1000px) {
+  .val-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .valuation {
+    scroll-margin-top: 200px;
+  }
+  .cash-plot > div {
+    grid-template-columns: 24px 1fr;
+    gap: 6px;
+  }
+  .cash-plot > div > div {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .valuation .target-result {
+    gap: 24px;
+  }
+  .val-grid label {
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+}
+.distribution {
+  margin: 26px 0;
+  font-size: 14px;
+}
+.distribution > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 10px 0;
+}
+.distribution > div:first-of-type {
+  height: 150px;
+  border-bottom: 1px solid #ffffff50;
+}
+.distribution > div > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.distribution i:first-child {
+  background: var(--signal);
+}
+.distribution i:last-child {
+  background: #f0ae87;
+}
