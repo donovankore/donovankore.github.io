@@ -3,7 +3,7 @@
   --studio-paper: #f2f0e9;
   --studio-line: #cbc8bd;
   --studio-muted: #68675f;
-  --studio-accent: #c6ff32;
+  --studio-accent: var(--signal);
   --studio-blue: #17314e;
   --studio-red: #a83d2f;
 }
@@ -64,7 +64,7 @@
   margin: 0;
   font-size: clamp(22px, 3vw, 44px);
   letter-spacing: -0.03em;
-  color: #c6ff32;
+  color: var(--signal);
 }
 .studio-intro,
 .studio-demos,
@@ -169,7 +169,7 @@
 }
 .studio-entry > a:hover,
 .studio-entry > a:focus-visible {
-  background: #c6ff32;
+  background: var(--signal);
   color: #0b0d0b;
 }
 .studio-entry strong {
@@ -235,7 +235,7 @@
 }
 .studio-method a {
   grid-column: 2;
-  color: #c6ff32;
+  color: var(--signal);
 }
 .studio-loading {
   min-height: 100vh;
@@ -592,7 +592,7 @@
   color: #fff;
 }
 .studio-shell .primary-action:hover:not(:disabled) {
-  background: #c6ff32;
+  background: var(--signal);
   border-color: #111;
   color: #111;
 }
@@ -616,7 +616,7 @@
   text-transform: uppercase;
 }
 .workflow-rail span.active { color: #fff; background: #1c211b; }
-.workflow-rail span.done { color: #c6ff32; }
+.workflow-rail span.done { color: var(--signal); }
 .guided-notice {
   padding: 24px clamp(18px, 5vw, 72px);
   background: #dfff88;
@@ -1153,7 +1153,7 @@
   gap: clamp(2rem, 7vw, 8rem);
   align-items: end;
   padding: clamp(3.5rem, 7vw, 7rem) clamp(24px, 5vw, 76px);
-  background: #c6ff32;
+  background: var(--signal);
   color: #0b0d0b;
   border-bottom: 1px solid #0b0d0b;
 }

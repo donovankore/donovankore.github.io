@@ -60,9 +60,12 @@ export default function StudioLanding() {
           <br />
           INTELLIGENCE
           <br />
-          STUDIO.
+          STUDIO<em>.</em>
         </h1>
-        <p>Analyze. Simulate. Decide.</p>
+        <nav aria-label="Choose a workspace" className="studio-doors">
+          <a href="#/lab/data">Analyze data</a>
+          <a href="#/lab/finance">Model finances</a>
+        </nav>
       </header>
       {projectContext && (
         <section className="studio-project-context" aria-live="polite">

@@ -14,6 +14,7 @@ import projectRegistry from "../content/projects.json";
 import researchRegistry from "../content/research.json";
 import { StudioProvider } from "./studio/StudioContext";
 import "./studio/studio.css";
+import "./premium.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -811,6 +812,7 @@ function Header() {
   }, []);
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
       const target = event.target as HTMLElement | null;
       const editing = target?.matches(
         "input, textarea, select, [contenteditable='true']",
@@ -831,7 +833,7 @@ function Header() {
   return (
     <>
       <header className="site-header">
-        <a className="site-name" href="#/">
+        <a className="site-name" href="#/" onClick={() => setOpen(false)}>
           Donovan Kore
         </a>
         <button
@@ -848,7 +850,7 @@ function Header() {
           aria-label="Primary navigation"
         >
           {nav.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setOpen(false)}>
+            <a key={label} href={href} aria-current={location.hash.split("/")[1] === href.slice(2) ? "page" : undefined} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
@@ -879,19 +881,19 @@ function Hero() {
       gsap
         .timeline({ defaults: { ease: "power4.out" } })
         .from(".hero-name span", {
-          yPercent: 105,
-          duration: 1.05,
+          yPercent: 14, opacity: 0,
+          duration: 0.72,
           stagger: 0.12,
         })
         .from(
           ".hero-cutout",
-          { clipPath: "inset(100% 0 0 0)", y: 30, duration: 1.15 },
-          "-=.8",
+          { opacity: 0, y: 15, duration: 0.86 },
+          0.08,
         )
         .from(
           ".hero-meta > *",
           { opacity: 0, y: 10, duration: 0.65, stagger: 0.08 },
-          "-=.45",
+          0.22,
         );
     }, root.current);
     return () => ctx.revert();
@@ -907,14 +909,14 @@ function Hero() {
     <section className="hero-v2" ref={root} aria-labelledby="hero-title">
       <div className="hero-topline">
         <span>Business analytics · Financial intelligence</span>
-        <span>Dallas · 32.7767° N</span>
+        <span>Dallas, TX</span>
       </div>
       <h1 id="hero-title" className="hero-name">
         <span>
           <i>DONOVAN</i>
         </span>
         <span>
-          <i>KORE.</i>
+          <i>KORE<em>.</em></i>
         </span>
       </h1>
       <div className="hero-portrait-stage">
@@ -928,11 +930,7 @@ function Hero() {
       </div>
       <div className="hero-meta">
         <p>
-          Business Analytics.
-          <br />
-          Financial Intelligence.
-          <br />
-          Applied Research.
+          I build tools for financial decisions. Try them with your own data.
         </p>
         <div className="hero-actions">
           <button type="button" onClick={() => scrollTo("studio")}>
@@ -998,7 +996,7 @@ function MobileScrollNavigator() {
     const stops = Array.from(
       document.querySelectorAll<HTMLElement>("main > section, footer"),
     );
-    const next = stops.find((stop) => stop.offsetTop > current + 24);
+    const next = stops.find((stop) => stop.getBoundingClientRect().top + scrollY > current + 24);
     if (next) {
       next.scrollIntoView({ behavior, block: "start" });
       return;
@@ -1010,7 +1008,7 @@ function MobileScrollNavigator() {
     <button
       className={`mobile-scroll-nav${visible ? " is-visible" : ""}`}
       type="button"
-      onClick={move}
+      disabled={!visible} onClick={move}
       aria-label={atEnd ? "Return to the top" : "Go to the next section"}
     >
       <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1050,11 +1048,10 @@ function StudioShowcase() {
         </div>
         <div>
           <p className="studio-home-lead">
-            From raw data to actionable decisions.
+            What changes if your assumptions do?
           </p>
           <p>
-            Analyze datasets, generate visual evidence and simulate financial
-            decisions directly in the browser.
+            Start with a file or try a sample. Explore the numbers and test a financial decision in your browser.
           </p>
           <a className="studio-overview-link" href="#/lab">
             Explore the Studio
@@ -1065,48 +1062,18 @@ function StudioShowcase() {
         className="studio-product-canvas"
         aria-label="Actual Decision Intelligence Studio interfaces"
       >
-        <figure className="studio-shot studio-shot-data">
-          <img
-            src="./assets/studio-data-intelligence.png"
-            alt="Data Intelligence workspace showing a loaded dataset and analytical controls"
-            loading="lazy"
-          />
-          <figcaption>
-            <span>Data Intelligence</span>
-            <b>Inspect the evidence before the conclusion.</b>
-          </figcaption>
-        </figure>
-        <figure className="studio-shot studio-shot-finance">
-          <img
-            src="./assets/studio-financial-intelligence.png"
-            alt="Financial Intelligence workspace showing deterministic scenario modeling"
-            loading="lazy"
-          />
-          <figcaption>
-            <span>Financial Intelligence</span>
-            <b>Change the assumption. See the consequence.</b>
-          </figcaption>
-        </figure>
-      </div>
-      <div className="studio-specialties">
-        <article>
-          <span>Data Intelligence</span>
-          <h3>Explore the structure behind the result.</h3>
-          <p>
-            Import Excel, CSV or Parquet files, identify quality issues,
-            generate charts and export analytical results.
-          </p>
-          <a href="#/lab/data">Start Data Analysis</a>
-        </article>
-        <article>
-          <span>Financial Intelligence</span>
-          <h3>Model decisions before committing resources.</h3>
-          <p>
-            Analyze business performance, model profitability, simulate
-            financial decisions and compare alternative scenarios.
-          </p>
-          <a href="#/lab/finance">Start Financial Simulation</a>
-        </article>
+        <a className="studio-shot studio-shot-data" href="#/lab/data">
+          <img src="./assets/studio-data-intelligence.png" alt="" loading="lazy" width="1200" height="834" />
+          <h3>Data Intelligence</h3>
+          <p>Check the quality of Excel, CSV or Parquet files, build charts and export your results.</p>
+          <span>Start Data Analysis</span>
+        </a>
+        <a className="studio-shot studio-shot-finance" href="#/lab/finance">
+          <img src="./assets/studio-financial-intelligence.png" alt="" loading="lazy" width="1200" height="834" />
+          <h3>Financial Intelligence</h3>
+          <p>Model profitability, adjust costs and compare scenarios before committing resources.</p>
+          <span>Start Financial Simulation</span>
+        </a>
       </div>
       <div className="studio-trust">
         <p>
@@ -1131,18 +1098,18 @@ function useHomeMotion(root: React.RefObject<HTMLElement | null>) {
       return;
     const ctx = gsap.context(() => {
       gsap.from(".studio-home-heading > *", {
-        y: 70,
+        y: 28,
         opacity: 0,
-        duration: 1,
+        duration: 0.72,
         stagger: 0.12,
         ease: "power3.out",
         scrollTrigger: { trigger: ".home-studio", start: "top 72%" },
       });
       gsap.from(".studio-shot", {
-        y: 80,
+        y: 28,
         opacity: 0,
-        duration: 1.1,
-        stagger: 0.18,
+        duration: 0.72,
+        stagger: 0.09,
         ease: "power3.out",
         scrollTrigger: { trigger: ".studio-product-canvas", start: "top 78%" },
       });
@@ -1152,19 +1119,18 @@ function useHomeMotion(root: React.RefObject<HTMLElement | null>) {
         const image = scene.querySelector(".scene-photo img");
         if (title)
           gsap.from(title, {
-            y: 90,
+            y: 32,
             opacity: 0,
-            duration: 1,
+            duration: 0.75,
             ease: "power3.out",
             scrollTrigger: { trigger: scene, start: "top 72%" },
           });
         if (image && allowParallax)
           gsap.fromTo(
             image,
-            { scale: 1.08, yPercent: -2 },
+            { scale: 1.055 },
             {
               scale: 1,
-              yPercent: 2,
               ease: "none",
               scrollTrigger: {
                 trigger: scene,
@@ -1443,7 +1409,7 @@ function MoreWork() {
           <img
             src="./assets/pricing-operations.jpg"
             alt="Green barcode scanner in a controlled commercial operations setting"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
         </a>
@@ -1581,7 +1547,7 @@ function Home() {
           <br />
           Build backward from the evidence.
         </h2>
-        <span>Selected professional work · 2026</span>
+        <a className="index-link" href="#/work">Browse all projects</a>
       </section>
       {projects.slice(0, 6).map((p) => (
         <EditorialScene key={p.slug} project={p} />
@@ -1628,11 +1594,9 @@ function Work() {
           projects
         </span>
         <h1>
-          WORK
+          PROJECT
           <br />
-          WITH
-          <br />
-          CONSEQUENCE.
+          INDEX.
         </h1>
         <p>
           Financial intelligence, market research, operational analytics and
@@ -1674,6 +1638,7 @@ function Work() {
             href={`#/work/${p.slug}`}
           >
             <span>{p.index}</span>
+            {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span />}
             <h2>{p.title}</h2>
             <p>{p.discipline}</p>
             <em>Explore case study</em>
@@ -2412,7 +2377,7 @@ function AboutStrip() {
         <h2>
           Analytical depth.
           <br />
-          Business consequence.
+          Business impact.
         </h2>
         <p>
           I turn financial and operational data into models, decision tools and
@@ -2446,11 +2411,9 @@ function About() {
       <header>
         <span>About · 2026</span>
         <h1>
-          ANALYSIS
+          ABOUT
           <br />
-          SHOULD HOLD
-          <br />
-          UP TO QUESTIONS.
+          DONOVAN.
         </h1>
       </header>
       <section className="about-portrait">
@@ -2722,7 +2685,7 @@ function ScenarioLab() {
   return (
     <main className="editorial-page lab-page">
       <header>
-        <span>Analytics Lab · 02 functioning scenarios</span>
+        <a className="index-link" href="#/lab">Back to Decision Intelligence Studio</a>
         <h1>
           CHANGE
           <br />
@@ -2873,6 +2836,7 @@ function Footer() {
           GitHub
         </a>
       </div>
+      <nav aria-label="Explore"><a href="#/lab">Studio</a><a href="#/work">Work</a><a href="#/research">Research</a></nav>
       <small>© 2026 · Dallas, Texas</small>
     </footer>
   );
@@ -2894,7 +2858,7 @@ const StudioLanding = lazy(() => import("./studio/StudioLanding"));
 const DataWorkspace = lazy(() => import("./studio/DataWorkspace"));
 const FinancialWorkspace = lazy(() => import("./studio/FinancialWorkspace"));
 const StudioLoading = () => (
-  <main className="studio-loading">
+  <main className="studio-loading" role="status">
     <span>Applied Intelligence Lab</span>
     <strong>Loading analytical workspace…</strong>
   </main>
@@ -2925,11 +2889,11 @@ function App() {
   }, [route]);
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={e => {e.preventDefault(); document.getElementById("main-content")?.focus()}}>
         Skip to content
       </a>
       {!route.startsWith("/lab") && <Header />}
-      <div id="main-content">
+      <div id="main-content" tabIndex={-1}>
         <Suspense fallback={<StudioLoading />}>{page}</Suspense>
       </div>
       {!route.startsWith("/lab") && <MobileScrollNavigator key={route} />}

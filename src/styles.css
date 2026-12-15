@@ -7,7 +7,8 @@
   --black: #080808;
   --white: #f5f3ed;
   --line: rgba(255, 255, 255, 0.2);
-  --signal: #c6ff32;
+  --signal: #bee5b2;
+  --signal-hover: #d6f2cd;
   --signal-ink: #101508;
   --pad: clamp(1.25rem, 3vw, 3.5rem);
 }
@@ -86,7 +87,7 @@ input {
 footer a:after,
 .scene-link:after,
 .project-scene a:after,
-.more-work a:after,
+.more-work a:not(.more-pricing-photo):after,
 .case-links a:after,
 .research-strip a:after,
 .about-strip a:after {
@@ -673,7 +674,7 @@ footer a:hover:after,
   padding: clamp(2rem, 4vw, 4rem);
 }
 .more-pricing-copy > span {
-  color: #c6ff32;
+  color: var(--signal);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -695,8 +696,8 @@ footer a:hover:after,
 .more-pricing .project-cta {
   display: inline-flex;
   margin-top: 1.5rem;
-  border-color: #c6ff32;
-  color: #c6ff32;
+  border-color: var(--signal);
+  color: var(--signal);
 }
 .more-pricing-evidence {
   position: absolute !important;
@@ -707,7 +708,7 @@ footer a:hover:after,
   aspect-ratio: 32 / 21;
   overflow: hidden;
   background: #07130d;
-  border: 1px solid rgba(198, 255, 50, 0.55);
+  border: 1px solid rgba(190, 229, 178, 0.55);
   box-shadow: 0 25px 75px rgba(0, 0, 0, 0.5);
 }
 .more-pricing-evidence img {
@@ -1034,7 +1035,7 @@ footer a:hover:after,
 .case-pricing {
   --case-bg: #07130d;
   --case-fg: #f2efe6;
-  --case-accent: #c6ff32;
+  --case-accent: var(--signal);
 }
 .case-fpa {
   --case-bg: #d5d7d7;
@@ -2327,11 +2328,6 @@ body {
 }
 .architecture-flow span {
   font-size: 1.05rem;
-}
-.architecture-flow li:not(:last-child) span:after {
-  content: "↓";
-  float: right;
-  opacity: 0.45;
 }
 .case-gallery {
   padding: 0 var(--pad) clamp(6rem, 11vw, 11rem);
@@ -4540,8 +4536,8 @@ img[loading="lazy"] {
   transform: translateY(-2px);
 }
 .hero-actions button:first-child:hover {
-  border-color: #ddff80;
-  background: #ddff80;
+  border-color: var(--signal-hover);
+  background: var(--signal-hover);
 }
 
 .home-studio {
@@ -4550,7 +4546,7 @@ img[loading="lazy"] {
   background:
     radial-gradient(
       circle at 82% 9%,
-      rgba(198, 255, 50, 0.1),
+      rgba(190, 229, 178, 0.1),
       transparent 28rem
     ),
     #0a0a0a;
@@ -4620,8 +4616,8 @@ img[loading="lazy"] {
 }
 .studio-overview-link:hover,
 .studio-specialties a:hover {
-  background: #ddff80;
-  border-color: #ddff80;
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
   color: var(--signal-ink);
   transform: translateY(-2px);
 }
@@ -4733,7 +4729,7 @@ img[loading="lazy"] {
   scroll-margin-top: 74px;
   border-top: 1px solid var(--signal);
   background:
-    linear-gradient(135deg, rgba(198, 255, 50, 0.08), transparent 38%), #080808;
+    linear-gradient(135deg, rgba(190, 229, 178, 0.08), transparent 38%), #080808;
 }
 .work-entry-marker {
   align-self: start;
