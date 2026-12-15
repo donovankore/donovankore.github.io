@@ -1,3 +1,4 @@
+import { QualityReview, saveSheet } from "./StudioInsights";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { parseCsvRows } from "./dataEngine";
 import { dedupeHeaders, detectHeaderRow } from "./importHeuristics";
@@ -81,7 +82,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
   const [chartMs, setChartMs] = useState(0);
   const [statX, setStatX] = useState("");
   const [statY, setStatY] = useState("");
-  const [stats, setStats] = useState<DataRow | null>(null);
+  const [analysis, setAnalysis] = useState<{values:DataRow;source:LargeProfile|null;key:string}|null>(null);
   const [query, setQuery] = useState("SELECT * FROM active_data LIMIT 20");
   const [queryRows, setQueryRows] = useState<DataRow[]>([]);
   const [queryMs, setQueryMs] = useState(0);
@@ -351,10 +352,16 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
     } finally { setBusy(false); }
   };
 
+  const statsKey = JSON.stringify([filterColumn,filterValue,statX,statY]);
+  const stats = analysis && analysis.key === statsKey && analysis.source === profile ? analysis.values : null;
   const runStats = async () => {
     if (!engineRef.current || !statX || !statY) return;
     setBusy(true);
-    try { setStats(await engineRef.current.statistics(selection(), statX, statY)); }
+    setAnalysis(null);
+    try {
+      const values = await engineRef.current.statistics(selection(), statX, statY);
+      setAnalysis({values,source:profile,key:statsKey});
+    }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to calculate statistics."); }
     finally { setBusy(false); }
   };
@@ -403,6 +410,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
       {tab === "overview" && profile && (
         <section className="studio-section">
           <div className="metric-row"><div><span>Rows</span><strong>{profile.rows.toLocaleString()}</strong></div><div><span>Columns</span><strong>{profile.columns.toLocaleString()}</strong></div><div><span>Missing cells</span><strong>{profile.missing.toLocaleString()}</strong></div><div><span>Duplicate rows</span><strong>{duplicates ? duplicates.count.toLocaleString() : "On demand"}</strong></div></div>
+          <QualityReview profile={profile} />
           <p className="method-note">Missing counts and numeric statistics use the full dataset. Distinct counts are approximate. {profile.typeInferenceSampleRows > 0 ? `Text type inference inspects a disclosed reservoir sample of up to ${profile.typeInferenceSampleRows.toLocaleString()} rows.` : "Database-native types are used for this wide dataset."}</p>
           <div className="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Approx. unique</th><th>Mean / top value</th></tr></thead><tbody>{profile.columnProfiles.map((column) => <tr key={column.name}><td>{column.name}</td><td>{column.kind}<small> · {column.databaseType}</small></td><td>{column.missing.toLocaleString()}</td><td>{column.uniqueApproximate.toLocaleString()}</td><td>{column.kind === "number" ? fmt(column.mean) : column.topValue || "—"}</td></tr>)}</tbody></table></div>
           <div className="section-heading"><span>Windowed preview · 50 rows rendered</span><h2>Inspect without rendering the entire dataset.</h2></div>
@@ -417,7 +425,11 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
         <section className="studio-section"><div className="control-grid"><label>Chart type<select value={chartType} onChange={(event) => setChartType(event.target.value as typeof chartType)}>{["bar", "line", "donut", "scatter"].map((item) => <option key={item}>{item}</option>)}</select></label><label>X / category<select value={chartX} onChange={(event) => setChartX(event.target.value)}>{meta.columns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Y / numeric<select value={chartY} onChange={(event) => setChartY(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Aggregation<select value={aggregation} disabled={chartType === "scatter"} onChange={(event) => setAggregation(event.target.value)}>{["sum", "mean", "count", "min", "max"].map((item) => <option key={item}>{item}</option>)}</select></label><button disabled={busy || !chartX || !chartY} onClick={runChart}>Generate chart</button></div>{chartRows.length > 0 && <><StudioChart rows={chartRows} x={chartType === "scatter" ? "x" : "label"} y={chartType === "scatter" ? "y" : "value"} type={chartType} aggregation="sum" title=""/><p className="method-note">{chartDisclosure} Query time: {chartMs.toFixed(1)} ms.</p></>}</section>
       )}
       {tab === "statistics" && (
-        <section className="studio-section"><div className="control-grid"><label>X variable<select value={statX} onChange={(event) => setStatX(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Y variable<select value={statY} onChange={(event) => setStatY(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><button disabled={busy || !statX || !statY} onClick={runStats}>Run exact statistics</button></div>{stats && <><div className="metric-row"><div><span>Complete pairs</span><strong>{fmt(stats.n)}</strong></div><div><span>Pearson correlation</span><strong>{fmt(stats.pearson)}</strong></div><div><span>Regression slope</span><strong>{fmt(stats.slope)}</strong></div><div><span>R-squared</span><strong>{fmt(stats.r_squared)}</strong></div></div><p className="method-note">Full filtered dataset · {fmt(stats.durationMs)} ms · pairwise complete numeric observations.</p></>}</section>
+        <section className="studio-section"><div className="control-grid"><label>X variable<select value={statX} onChange={(event) => setStatX(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Y variable<select value={statY} onChange={(event) => setStatY(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><button disabled={busy || !statX || !statY} onClick={runStats}>Run exact statistics</button></div>{stats && <><div className="metric-row"><div><span>Complete pairs</span><strong>{fmt(stats.n)}</strong></div><div><span>Pearson correlation</span><strong>{fmt(stats.pearson)}</strong></div><div><span>Regression slope</span><strong>{fmt(stats.slope)}</strong></div><div><span>R-squared</span><strong>{fmt(stats.r_squared)}</strong></div></div><p className="method-note">Full filtered dataset · {fmt(stats.durationMs)} ms · pairwise complete numeric observations.</p>
+          <button onClick={()=>saveSheet("filtered-statistics", [
+            ["X","Y","Filter column","Contains","Pairs","Pearson","Slope","R squared"],
+            [statX,statY,filterColumn,filterValue,...[stats.n,stats.pearson,stats.slope,stats.r_squared].map(v=>typeof v==="number"&&Number.isFinite(v)?v:null)]
+          ])}>Export filtered statistics CSV</button></>}</section>
       )}
       {tab === "sql" && (
         <section className="studio-section sql-panel"><div><span>DuckDB-WASM read-only SQL</span><p>Query the <code>active_data</code> view. Results shown in the interface are capped at 1,000 rows; aggregations still scan the complete selected dataset.</p></div><textarea value={query} onChange={(event) => setQuery(event.target.value)} spellCheck={false}/><button disabled={busy} onClick={runQuery}>Run query</button>{queryRows.length > 0 && <><p className="method-note">{queryRows.length.toLocaleString()} result rows · {queryMs.toFixed(1)} ms</p><div className="table-wrap large-preview"><table><thead><tr>{Object.keys(queryRows[0]).map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{queryRows.slice(0, 100).map((row, index) => <tr key={index}>{Object.keys(queryRows[0]).map((column) => <td key={column}>{fmt(row[column])}</td>)}</tr>)}</tbody></table></div></>}</section>

@@ -54,7 +54,7 @@ export default function StudioLanding() {
         <a className="studio-wordmark" href="#/">
           Donovan Kore
         </a>
-        <span>Applied Intelligence Lab</span>
+        <span>2.0 · Preview</span>
         <h1>
           DECISION
           <br />
@@ -65,6 +65,7 @@ export default function StudioLanding() {
         <nav aria-label="Choose a workspace" className="studio-doors">
           <a href="#/lab/data">Analyze data</a>
           <a href="#/lab/finance">Model finances</a>
+          <a href="#/lab/statistics">Explore statistics</a>
         </nav>
       </header>
       {projectContext && (
@@ -127,6 +128,11 @@ export default function StudioLanding() {
           <span>02 · Financial Intelligence</span>
           <strong>Model economics, scenarios and sensitivity.</strong>
           <b>Launch Financial Intelligence</b>
+        </a>
+        <a href="#/lab/statistics">
+          <span>03 · Statistical Intelligence</span>
+          <strong>Test a relationship and inspect errors.</strong>
+          <b>Explore Statistical Intelligence</b>
         </a>
       </section>
       <section className="studio-privacy">

@@ -15,6 +15,8 @@ import researchRegistry from "../content/research.json";
 import { StudioProvider } from "./studio/StudioContext";
 import "./studio/studio.css";
 import "./premium.css";
+import "./studio/preview.css";
+const Statistics = lazy(() => import("./studio/Statistics"));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -2878,6 +2880,7 @@ function App() {
     }
     if (route === "/lab") return <StudioLanding />;
     if (route === "/lab/data") return <DataWorkspace />;
+    if (route === "/lab/statistics") return <Statistics />;
     if (route === "/lab/finance") return <FinancialWorkspace />;
     if (route === "/lab/scenarios") return <ScenarioLab />;
     if (route === "/contact") return <Contact />;

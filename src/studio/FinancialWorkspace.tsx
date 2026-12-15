@@ -1,3 +1,4 @@
+import { TargetPlanner } from "./StudioInsights";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   applyScenario,
@@ -187,6 +188,7 @@ export default function FinancialWorkspace() {
           <a href="#/lab/finance" className="active">
             Finance
           </a>
+          <a href="#/lab/statistics">Stats</a>
           <a href="#/">Portfolio</a>
         </div>
       </header>
@@ -422,6 +424,7 @@ export default function FinancialWorkspace() {
           </div>
         )}
       </section>
+      <TargetPlanner input={input} currency={currency} />
       <section className="studio-section">
         <div className="section-heading">
           <span>Scenario simulator</span>

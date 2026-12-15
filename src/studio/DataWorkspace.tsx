@@ -1,15 +1,14 @@
+import { QualityReview } from "./StudioInsights";
+import { PairReview } from "./Statistics";
 import React, { useMemo, useRef, useState } from "react";
 import {
   LIMITS,
   numericStats,
   parseCsv,
-  pearson,
   profileDataset,
-  regression,
   removeDuplicates,
   rowsToDataset,
   safeCsvValue,
-  spearman,
   toCsv,
 } from "./dataEngine";
 import { executeSql } from "./sqlEngine";
@@ -58,8 +57,6 @@ export default function DataWorkspace() {
     "sum" | "mean" | "count" | "min" | "max"
   >("sum");
   const [chartTitle, setChartTitle] = useState("");
-  const [statX, setStatX] = useState("");
-  const [statY, setStatY] = useState("");
   const [query, setQuery] = useState("SELECT * FROM data LIMIT 20");
   const [queryRows, setQueryRows] = useState<DataRow[]>([]);
   const [sqlError, setSqlError] = useState("");
@@ -187,27 +184,6 @@ export default function DataWorkspace() {
       setSqlError(e instanceof Error ? e.message : "Query failed.");
     }
   };
-  const reg =
-    dataset && statX && statY
-      ? regression(
-          analysisRows.map((r) => typeof r[statX] === "number" ? r[statX] as number : NaN),
-          analysisRows.map((r) => typeof r[statY] === "number" ? r[statY] as number : NaN),
-        )
-      : null;
-  const corr =
-    dataset && statX && statY
-      ? pearson(
-          analysisRows.map((r) => typeof r[statX] === "number" ? r[statX] as number : NaN),
-          analysisRows.map((r) => typeof r[statY] === "number" ? r[statY] as number : NaN),
-        )
-      : null;
-  const spear =
-    dataset && statX && statY
-      ? spearman(
-          analysisRows.map((r) => typeof r[statX] === "number" ? r[statX] as number : NaN),
-          analysisRows.map((r) => typeof r[statY] === "number" ? r[statY] as number : NaN),
-        )
-      : null;
   return (
     <main className="studio-shell">
       <header className="studio-topbar">
@@ -217,6 +193,7 @@ export default function DataWorkspace() {
             Data
           </a>
           <a href="#/lab/finance">Finance</a>
+          <a href="#/lab/statistics">Stats</a>
           <a href="#/">Portfolio</a>
         </div>
       </header>
@@ -456,6 +433,7 @@ export default function DataWorkspace() {
                   <strong>{profile.duplicates}</strong>
                 </div>
               </div>
+              <QualityReview profile={profile} />
               <div className="table-wrap">
                 <table>
                   <thead>
@@ -803,55 +781,7 @@ export default function DataWorkspace() {
           )}
           {tab === "statistics" && (
             <section className="studio-section">
-              <div className="control-grid">
-                <label>
-                  X variable
-                  <select
-                    value={statX}
-                    onChange={(e) => setStatX(e.target.value)}
-                  >
-                    <option value="">Select numeric column</option>
-                    {numeric.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Y variable
-                  <select
-                    value={statY}
-                    onChange={(e) => setStatY(e.target.value)}
-                  >
-                    <option value="">Select numeric column</option>
-                    {numeric.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <div className="metric-row">
-                <div>
-                  <span>Pearson correlation</span>
-                  <strong>{corr === null ? "—" : fmt(corr)}</strong>
-                </div>
-                <div>
-                  <span>Spearman correlation</span>
-                  <strong>{spear === null ? "—" : fmt(spear)}</strong>
-                </div>
-                <div>
-                  <span>Regression slope</span>
-                  <strong>{reg ? fmt(reg.slope) : "—"}</strong>
-                </div>
-                <div>
-                  <span>R-squared</span>
-                  <strong>{reg ? fmt(reg.rSquared) : "—"}</strong>
-                </div>
-              </div>
-              <p className="method-note">
-                Pairwise complete observations only. Sample variance and
-                standard deviation use n−1. Correlation does not establish
-                causation; no statistical significance is claimed.
-              </p>
+              <PairReview rows={analysisRows} columns={numeric} />
             </section>
           )}
           {tab === "sql" && (
