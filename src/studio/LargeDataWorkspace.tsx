@@ -1,3 +1,4 @@
+import { DataGuide } from "./WorkspaceGuide";
 import { QualityReview, saveSheet } from "./StudioInsights";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { parseCsvRows } from "./dataEngine";
@@ -115,9 +116,10 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
   };
 
   const finishImport = async (nextMeta: LargeMeta) => {
-    setMeta(nextMeta);
+
     update("Profiling complete dataset locally", 58);
     const nextProfile = await engineRef.current!.profile(update);
+    setMeta(nextMeta);
     setProfile(nextProfile);
     const numbers = nextProfile.columnProfiles.filter((column) => column.kind === "number").map((column) => column.name);
     setChartX(nextMeta.columns[0] || "");
@@ -126,7 +128,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
     setStatY(numbers[1] || numbers[0] || "");
     setMapping([numbers[0] || "", numbers[1] || "", numbers[2] || ""]);
     setProgress(100);
-    setStatus("Import and full-dataset profile complete.");
+    setStatus("Your data is ready to explore.");
     setBusy(false);
     setTimeout(async () => {
       const result = await engineRef.current?.preview("SELECT * FROM active_data", 0);
@@ -150,12 +152,13 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
     if (extension === "csv") {
       file.slice(0, 256 * 1024).text().then((text) => {
         if (cancelled) return;
-        const matrix = parseCsvRows(text).slice(0, 12);
-        const detected = detectHeaderRow(matrix);
+        const matrix = parseCsvRows(text).slice(0, 25);
+        const detected = detectHeaderRow(matrix.slice(0,12));
+        if(!matrix.length){setError("This file is empty. Choose a CSV with column names and data.");return;}
         setCsvPreview(matrix);
         setHeaderRow(detected);
         setStatus(`Header detected on row ${detected + 1}. Confirm the preview, then start import.`);
-      });
+      }).catch(()=>{if(!cancelled)setError("Could not read this CSV. Choose another file.")});
     } else if (extension === "parquet") {
       setStatus("Parquet schema will be read directly by the local analytical engine.");
     } else if (extension === "xlsx") {
@@ -231,6 +234,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
     await engineRef.current?.cancel();
     setError("");
     setBusy(false);
+    if(!meta) onClear();
     setStatus("Operation cancelled. No dataset was uploaded or retained remotely.");
   };
 
@@ -243,6 +247,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
       setProfile(await engineRef.current.profile(update));
       setDuplicates(null);
       await loadPreview(0);
+      setStatus("Last change undone. Your previous rows are restored.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to undo the last transformation.");
     } finally {
@@ -273,6 +278,7 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
       setProfile(await engineRef.current.profile(update));
       setDuplicates({ count: 0, ms: 0 });
       await loadPreview(0);
+      setStatus("Duplicates removed. Download a copy or use Undo to restore the rows.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Unable to remove duplicate rows.");
     } finally {
@@ -287,19 +293,24 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
     return (
       <section className="import-panel large-import-panel">
         <div className="large-import-summary">
-          <span>Adaptive local import</span>
+          <span>02 / Confirm your file</span>
           <h2>{file.name}</h2>
-          <p>{formatBytes(file.size)} · {policy.tier} policy · estimated working set {formatBytes(memoryEstimate)}</p>
-          <p>Current safety envelope: {formatBytes(policy.maxBytes)} · {policy.maxRows.toLocaleString()} rows · {policy.maxColumns.toLocaleString()} columns.</p>
+          <p>{formatBytes(file.size)} · {extension==="csv"?"Check that the highlighted row contains your column names.":extension==="xlsx"?"Choose the worksheets below. The first is selected by default.":"Column names are read from your Parquet file."}</p>
+          <div className="import-actions">
+            {!error && <button className="go" onClick={startImport} disabled={busy || (extension==="csv"&&!csvPreview.length)||(extension==="xlsx"&&!selectedSheets.length)}>{busy?"Importing…":extension==="xlsx"&&!selectedSheets.length?(sheets.length?"Select a worksheet":"Reading workbook…"):"Import and view data"}</button>}
+            {busy?<button onClick={cancel}>Cancel import</button>:<button onClick={onClear}>Choose another file</button>}
+          </div>
+          {busy && <div className="progress-panel" role="status"><span>{status}</span><progress max="100" value={progress}/></div>}
+          {error && <p className="error-line" role="alert">{error}</p>}
         </div>
         {csvPreview.length > 0 && (
           <div className="header-preview">
             <div className="section-heading">
-              <span>Automatic header detection</span>
-              <h2>Detected row {headerRow + 1}.</h2>
+              <span>Preview</span>
+              <h2>Column names · Row {headerRow + 1}</h2>
             </div>
             <div className="table-wrap large-preview">
-              <table><tbody>{csvPreview.slice(0, 7).map((row, index) => <tr className={index === headerRow ? "detected-header" : ""} key={index}>{row.slice(0, 12).map((cell, column) => <td key={column}>{String(cell ?? "")}</td>)}</tr>)}</tbody></table>
+              <table><tbody>{csvPreview.slice(0, Math.max(7,headerRow+1)).map((row, index) => <tr className={index === headerRow ? "detected-header" : ""} key={index}>{row.slice(0, 12).map((cell, column) => <td key={column}>{String(cell ?? "")}</td>)}</tr>)}</tbody></table>
             </div>
           </div>
         )}
@@ -316,19 +327,9 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
             ))}
           </div>
         )}
-        {extension !== "parquet" && <button className="advanced-toggle" onClick={() => setAdvanced((value) => !value)}>{advanced ? "Hide advanced header options" : "Advanced header options"}</button>}
+        {extension !== "parquet" && <button className="advanced-toggle" onClick={() => setAdvanced((value) => !value)}>{advanced ? "Hide advanced header options" : "Change header row"}</button>}
         {advanced && extension === "csv" && <label className="header-control">Header row<input type="number" min="1" max="25" value={headerRow + 1} onChange={(event) => setHeaderRow(Math.max(0, Number(event.target.value) - 1))}/></label>}
-        <div className="progress-panel" aria-live="polite">
-          <div><span>{status}</span><strong>{progress}%</strong></div>
-          <progress max="100" value={progress}/>
-        </div>
-        {error && <p className="error-line" role="alert">{error}</p>}
-        <div className="import-actions">
-          <button onClick={startImport} disabled={busy || Boolean(error)}>Start local import</button>
-          {busy && <button onClick={cancel}>Cancel operation</button>}
-          <button onClick={onClear}>Choose another file</button>
-        </div>
-        <p className="method-note">The workbook is decompressed in a dedicated worker. CSV and Parquet queries run inside DuckDB-WASM. Imported content never leaves this browser session.</p>
+        <details><summary>File limits on this device</summary><p>Up to {formatBytes(policy.maxBytes)} · {policy.maxRows.toLocaleString()} rows · {policy.maxColumns.toLocaleString()} columns. Estimated memory use · {formatBytes(memoryEstimate)}.</p></details>
       </section>
     );
 
@@ -391,35 +392,33 @@ export default function LargeDataWorkspace({ file, onClear, onSendFinance }: Pro
 
   return (
     <>
-      <nav className="workspace-tabs" aria-label="Large data workspace sections">
-        {["overview", "clean", "visualize", "statistics", "sql", "export"].map((item) => <button className={tab === item ? "active" : ""} onClick={() => setTab(item)} key={item}>{item}</button>)}
-      </nav>
+      <DataGuide tab={tab} select={setTab} />
       <section className="dataset-banner">
-        <div><span>Large dataset · {meta.storageMode}</span><strong>{meta.name}</strong><small>{meta.rows.toLocaleString()} rows · {meta.columns.length.toLocaleString()} columns · {formatBytes(meta.fileSize)} · {meta.sourceFormat}</small></div>
-        <div><button disabled={!engineRef.current?.getHistory().length || busy} onClick={undoLast}>Undo</button><button onClick={onClear}>Clear workspace</button></div>
+        <div><span>Active dataset</span><strong>{meta.name}</strong><small>{(profile?.rows ?? meta.rows).toLocaleString()} rows · {meta.columns.length.toLocaleString()} columns · {formatBytes(meta.fileSize)} · {meta.sourceFormat}</small></div>
+        <div><button disabled={!engineRef.current?.getHistory().length || busy} onClick={undoLast}>Undo</button><button onClick={()=>{if(!engineRef.current?.getHistory().length||window.confirm("Clear this dataset and its changes? Download a copy first if needed."))onClear()}}>Clear workspace</button></div>
       </section>
-      <section className="analysis-controls" aria-label="Large dataset filter and sort">
+      <details className="filter-drawer"><summary>Filter and sort {filterColumn && filterValue ? "· Filter selected" : ""}</summary><section className="analysis-controls" aria-label="Large dataset filter and sort">
         <label>Filter column<select value={filterColumn} onChange={(event) => setFilterColumn(event.target.value)}><option value="">No filter</option>{meta.columns.map((column) => <option key={column}>{column}</option>)}</select></label>
         <label>Contains<input value={filterValue} disabled={!filterColumn} onChange={(event) => setFilterValue(event.target.value)} placeholder="Text or value"/></label>
         <label>Sort column<select value={sortColumn} onChange={(event) => setSortColumn(event.target.value)}><option value="">Original order</option>{meta.columns.map((column) => <option key={column}>{column}</option>)}</select></label>
         <label>Direction<select value={sortDirection} disabled={!sortColumn} onChange={(event) => setSortDirection(event.target.value as typeof sortDirection)}><option value="ascending">Ascending</option><option value="descending">Descending</option></select></label>
-        <button onClick={() => loadPreview(0)} disabled={busy}>Apply to preview and analysis</button>
-      </section>
-      <div className="progress-panel compact-progress" aria-live="polite"><div><span>{status}</span><strong>{busy ? "Working" : "Ready"}</strong></div><progress max="100" value={progress}/>{busy && <button onClick={cancel}>Cancel current operation</button>}</div>
+        <button onClick={() => loadPreview(0)} disabled={busy}>Apply filters and sort</button>
+      </section></details>
+      <div className="progress-panel compact-progress" aria-live="polite"><div><span>{status}</span><strong>{busy ? "Working" : error ? "Check details" : "Ready"}</strong></div>{busy&&<progress max="100" value={progress}/>}{busy && <button onClick={cancel}>Cancel current operation</button>}</div>
       {error && <p className="error-line workspace-error" role="alert">{error}</p>}
       {tab === "overview" && profile && (
         <section className="studio-section">
-          <div className="metric-row"><div><span>Rows</span><strong>{profile.rows.toLocaleString()}</strong></div><div><span>Columns</span><strong>{profile.columns.toLocaleString()}</strong></div><div><span>Missing cells</span><strong>{profile.missing.toLocaleString()}</strong></div><div><span>Duplicate rows</span><strong>{duplicates ? duplicates.count.toLocaleString() : "On demand"}</strong></div></div>
+          <div className="metric-row"><div><span>Rows</span><strong>{profile.rows.toLocaleString()}</strong></div><div><span>Columns</span><strong>{profile.columns.toLocaleString()}</strong></div><div><span>Missing cells</span><strong>{profile.missing.toLocaleString()}</strong></div><div><span>Duplicate rows</span><strong>{duplicates ? duplicates.count.toLocaleString() : "Not checked"}</strong></div></div>
           <QualityReview profile={profile} />
           <p className="method-note">Missing counts and numeric statistics use the full dataset. Distinct counts are approximate. {profile.typeInferenceSampleRows > 0 ? `Text type inference inspects a disclosed reservoir sample of up to ${profile.typeInferenceSampleRows.toLocaleString()} rows.` : "Database-native types are used for this wide dataset."}</p>
           <div className="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Approx. unique</th><th>Mean / top value</th></tr></thead><tbody>{profile.columnProfiles.map((column) => <tr key={column.name}><td>{column.name}</td><td>{column.kind}<small> · {column.databaseType}</small></td><td>{column.missing.toLocaleString()}</td><td>{column.uniqueApproximate.toLocaleString()}</td><td>{column.kind === "number" ? fmt(column.mean) : column.topValue || "—"}</td></tr>)}</tbody></table></div>
-          <div className="section-heading"><span>Windowed preview · 50 rows rendered</span><h2>Inspect without rendering the entire dataset.</h2></div>
+          <div className="section-heading"><span>Windowed preview · 50 rows rendered</span><h2>Data preview</h2></div>
           <div className="table-wrap large-preview"><table><thead><tr>{previewColumns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{previewRows.map((row, index) => <tr key={index}>{previewColumns.map((column) => <td key={column}>{fmt(row[column])}</td>)}</tr>)}</tbody></table></div>
           <div className="pagination"><button disabled={!page || busy} onClick={() => loadPreview(page - 1)}>Previous</button><span>Window {(page * 50 + 1).toLocaleString()}–{(page * 50 + previewRows.length).toLocaleString()} · {previewMs.toFixed(1)} ms</span><button disabled={busy || previewRows.length < 50} onClick={() => loadPreview(page + 1)}>Next</button></div>
         </section>
       )}
       {tab === "clean" && (
-        <section className="studio-section cleaning-grid"><article><span>Exact quality operations</span><h2>Scan only when the answer is worth the cost.</h2><p>Duplicate detection is exact and intentionally on demand because it may require a full-width hash over every row.</p>{duplicates && <strong>{duplicates.count.toLocaleString()} duplicates · {(duplicates.ms / 1000).toFixed(2)} s</strong>}</article><article className="clean-controls"><button disabled={busy} onClick={scanDuplicateRows}>Run exact duplicate scan</button><button disabled={busy} onClick={removeDuplicateRows}>Remove duplicate rows with a lazy SQL transformation</button><div className="history"><span>Transformation history</span>{engineRef.current?.getHistory().length ? engineRef.current.getHistory().map((item, index) => <p key={index}>{index + 1}. {item}</p>) : <p>No transformations applied.</p>}</div></article></section>
+        <section className="studio-section cleaning-grid"><article><span>Exact quality operations</span><h2>Find duplicate rows.</h2><p>Check for repeated rows first. Remove them only if the repetitions are mistakes. You can undo the change.</p>{duplicates && <strong>{duplicates.count===0?"No duplicates remain":duplicates.count.toLocaleString()+(duplicates.count===1?" duplicate":" duplicates")}</strong>}</article><article className="clean-controls"><button disabled={busy} onClick={scanDuplicateRows}>Check for duplicates</button><button disabled={busy || duplicates?.count===0} onClick={removeDuplicateRows}>Remove duplicate rows</button><div className="history"><span>Transformation history</span>{engineRef.current?.getHistory().length ? engineRef.current.getHistory().map((item, index) => <p key={index}>{index + 1}. {item}</p>) : <p>No transformations applied.</p>}</div></article></section>
       )}
       {tab === "visualize" && (
         <section className="studio-section"><div className="control-grid"><label>Chart type<select value={chartType} onChange={(event) => setChartType(event.target.value as typeof chartType)}>{["bar", "line", "donut", "scatter"].map((item) => <option key={item}>{item}</option>)}</select></label><label>X / category<select value={chartX} onChange={(event) => setChartX(event.target.value)}>{meta.columns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Y / numeric<select value={chartY} onChange={(event) => setChartY(event.target.value)}>{numericColumns.map((column) => <option key={column}>{column}</option>)}</select></label><label>Aggregation<select value={aggregation} disabled={chartType === "scatter"} onChange={(event) => setAggregation(event.target.value)}>{["sum", "mean", "count", "min", "max"].map((item) => <option key={item}>{item}</option>)}</select></label><button disabled={busy || !chartX || !chartY} onClick={runChart}>Generate chart</button></div>{chartRows.length > 0 && <><StudioChart rows={chartRows} x={chartType === "scatter" ? "x" : "label"} y={chartType === "scatter" ? "y" : "value"} type={chartType} aggregation="sum" title=""/><p className="method-note">{chartDisclosure} Query time: {chartMs.toFixed(1)} ms.</p></>}</section>

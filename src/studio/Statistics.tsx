@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { WorkspaceTitle, jump } from "./WorkspaceGuide";
+import { useMemo, useState, useRef } from "react";
 import type { DataRow, StudioDataset } from "./types";
 import { relationship } from "./insights";
 import { useStudio } from "./StudioContext";
@@ -44,24 +45,7 @@ export function PairReview({
     );
   return (
     <div className="pair-review">
-      <div className="control-grid">
-        <label>
-          X variable
-          <select value={x} onChange={(e) => setX(e.target.value)}>
-            {columns.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Y variable
-          <select value={y} onChange={(e) => setY(e.target.value)}>
-            {columns.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <h2>What do you want to test?</h2>
       <div className="control-grid">
         <label>
           Question
@@ -96,6 +80,44 @@ export function PairReview({
           </select>
         </label>
       </div>
+      <p>
+        {slope
+          ? "Choose an input (X) and the outcome you want to explain (Y)."
+          : method === "paired"
+            ? "Match the same people or items in each row. Use the same units for both columns."
+            : "Use a separate column for each group. Both must measure the same thing."}
+      </p>
+      <div className="control-grid">
+        <label>
+          {slope
+            ? "Input · X"
+            : method === "paired"
+              ? "Before · X"
+              : "Group A · X"}
+          <select value={x} onChange={(e) => setX(e.target.value)}>
+            {columns.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {slope
+            ? "Outcome · Y"
+            : method === "paired"
+              ? "After · Y"
+              : "Group B · Y"}
+          <select value={y} onChange={(e) => setY(e.target.value)}>
+            {columns.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {typeof test !== "string" && (
+        <button className="go" onClick={() => jump("test-summary")}>
+          View test results
+        </button>
+      )}
       {slope && (
         <>
           <p role="status">
@@ -205,7 +227,7 @@ export function PairReview({
           )}
         </>
       )}
-      <div className="insight inference">
+      <div id="test-summary" tabIndex={-1} className="insight inference">
         <span>Two-sided t-test · {title}</span>
         <h2>
           {slope
@@ -415,6 +437,7 @@ function Plot({
 }
 
 export default function Statistics() {
+  const picker = useRef<HTMLInputElement>(null);
   const { dataset } = useStudio();
   const [local, setLocal] = useState<StudioDataset | null>(null);
   const [error, setError] = useState("");
@@ -444,39 +467,47 @@ export default function Statistics() {
     setRevision((v) => v + 1);
   }
   return (
-    <main className="studio-shell">
+    <main className="studio-shell guided-workspace">
       <header className="studio-topbar">
         <a href="#/lab">Decision Intelligence Studio</a>
         <div>
           <a href="#/lab/data">Data</a>
           <a href="#/lab/finance">Finance</a>
-          <a className="active" href="#/lab/statistics">
+          <a aria-current="page" className="active" href="#/lab/statistics">
             Stats
           </a>
           <a href="#/">Portfolio</a>
         </div>
       </header>
-      <section className="workspace-heading">
-        <span>Statistical Intelligence · 2.0 preview</span>
-        <h1>
-          Look beyond
-          <br />
-          the trend.
-        </h1>
-        <p>
-          Explore a relationship, measure a change or compare two groups. See
-          how precise each estimate is.
-        </p>
-      </section>
-      <section className="studio-section stats-source">
-        <h2>{data?.name ?? "Choose a starting point."}</h2>
-        <p>
-          Local CSV up to 10 MB, 100,000 rows and 250 columns. Files opened here
-          last until you leave this page. Your Data workspace stays intact.
-        </p>
-        <label>
-          Open CSV
+      <WorkspaceTitle kind="statistics" />
+      <section
+        className={
+          data
+            ? "studio-section stats-source"
+            : "import-panel source-layout stats-source"
+        }
+      >
+        <div className={data ? "current-source" : "drop-zone"}>
+          <span>{data ? "Active dataset" : "01 / Your data"}</span>
+          <h2>{data?.name ?? "Open a CSV"}</h2>
+          <p>
+            {data
+              ? data.rows.length.toLocaleString() +
+                " rows · " +
+                columns.length +
+                " numeric columns"
+              : "Up to 10 MB, 100,000 rows and 250 columns. Files opened here last until you leave this page."}
+          </p>
+          <button
+            className={data ? "" : "go"}
+            onClick={() => picker.current?.click()}
+          >
+            {data ? "Change CSV" : "Choose a CSV file"}
+          </button>
           <input
+            hidden
+            ref={picker}
+            aria-label="Open CSV"
             type="file"
             accept=".csv"
             onChange={async (e) => {
@@ -494,23 +525,40 @@ export default function Statistics() {
               }
             }}
           />
-        </label>
-        <button
-          onClick={() => {
-            setExample(true);
-            setError("");
-            setRevision((v) => v + 1);
-            showExample("slope");
-          }}
-        >
-          Try retail sample
-        </button>
-        {local && (
-          <button onClick={() => change(null)}>
-            {dataset ? "Return to working data" : "Clear sample or file"}
-          </button>
+        </div>
+        <aside className={data ? "source-actions" : "samples"}>
+          {!data && (
+            <>
+              <span>Practice</span>
+              <h2>Try a sample</h2>
+              <p>
+                Explore a relationship or compare groups with synthetic data.
+              </p>
+            </>
+          )}
+          {!example && (
+            <button
+              onClick={() => {
+                setExample(true);
+                setError("");
+                setRevision((v) => v + 1);
+                showExample("slope");
+              }}
+            >
+              Try retail sample
+            </button>
+          )}
+          {local && (
+            <button onClick={() => change(null)}>
+              {dataset ? "Return to working data" : "Clear sample or file"}
+            </button>
+          )}
+        </aside>
+        {error && (
+          <p className="error-line" role="alert">
+            {error}
+          </p>
         )}
-        {error && <p role="alert">{error}</p>}
         {data && (
           <>
             {example && (

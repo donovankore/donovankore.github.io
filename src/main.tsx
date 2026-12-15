@@ -16,6 +16,7 @@ import { StudioProvider } from "./studio/StudioContext";
 import "./studio/studio.css";
 import "./premium.css";
 import "./studio/preview.css";
+import "./studio/guide.css";
 const Statistics = lazy(() => import("./studio/Statistics"));
 
 gsap.registerPlugin(ScrollTrigger);

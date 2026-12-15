@@ -86,16 +86,22 @@ export default function StudioLanding() {
           </div>
         </section>
       )}
-      <section className="studio-intro">
-        <div>
-          <span>Browser-native analytical software</span>
-          <h2>From raw file to an inspectable decision.</h2>
-        </div>
-        <p>
-          Import data, profile quality, clean observations, visualize
-          relationships, run transparent statistics, and carry compatible
-          measures into a financial model.
-        </p>
+      <section className="studio-entry">
+        <a href="#/lab/data">
+          <span>01 · Data Intelligence</span>
+          <strong>Clean a file and create charts.</strong>
+          <b>Explore Data Intelligence</b>
+        </a>
+        <a href="#/lab/finance">
+          <span>02 · Financial Intelligence</span>
+          <strong>Compare profits and test an investment.</strong>
+          <b>Launch Financial Intelligence</b>
+        </a>
+        <a href="#/lab/statistics">
+          <span>03 · Statistical Intelligence</span>
+          <strong>Compare groups or test a relationship.</strong>
+          <b>Explore Statistical Intelligence</b>
+        </a>
       </section>
       <section className="studio-journey" aria-labelledby="studio-journey-title">
         <div className="section-heading">
@@ -115,25 +121,8 @@ export default function StudioLanding() {
           <li><span>Deliver</span><strong>Spreadsheet-ready exports</strong></li>
         </ol>
         <button type="button" onClick={endToEndDemo}>
-          Run the guided end-to-end demo
+          Try the guided example
         </button>
-      </section>
-      <section className="studio-entry">
-        <a href="#/lab/data">
-          <span>01 · Data Intelligence</span>
-          <strong>Explore, clean and analyze a dataset.</strong>
-          <b>Explore Data Intelligence</b>
-        </a>
-        <a href="#/lab/finance">
-          <span>02 · Financial Intelligence</span>
-          <strong>Model economics, scenarios and sensitivity.</strong>
-          <b>Launch Financial Intelligence</b>
-        </a>
-        <a href="#/lab/statistics">
-          <span>03 · Statistical Intelligence</span>
-          <strong>Test a relationship and inspect errors.</strong>
-          <b>Explore Statistical Intelligence</b>
-        </a>
       </section>
       <section className="studio-privacy">
         <div>

@@ -1,3 +1,4 @@
+import { WorkspaceTitle, DataGuide } from "./WorkspaceGuide";
 import { QualityReview } from "./StudioInsights";
 import { PairReview } from "./Statistics";
 import React, { useMemo, useRef, useState } from "react";
@@ -68,15 +69,6 @@ export default function DataWorkspace() {
   const [guidedDemo, setGuidedDemo] = useState(
     () => sessionStorage.getItem("studio-guided-demo") === "true",
   );
-  const workflowStep = !dataset
-    ? 1
-    : tab === "overview"
-      ? 2
-      : tab === "clean"
-        ? 3
-        : tab === "export"
-          ? 5
-          : 4;
   const numeric =
     profile?.columnProfiles
       .filter((c) => c.type === "number")
@@ -185,11 +177,11 @@ export default function DataWorkspace() {
     }
   };
   return (
-    <main className="studio-shell">
+    <main className="studio-shell guided-workspace">
       <header className="studio-topbar">
         <a href="#/lab">Decision Intelligence Studio</a>
         <div>
-          <a href="#/lab/data" className="active">
+          <a href="#/lab/data" className="active" aria-current="page">
             Data
           </a>
           <a href="#/lab/finance">Finance</a>
@@ -197,31 +189,7 @@ export default function DataWorkspace() {
           <a href="#/">Portfolio</a>
         </div>
       </header>
-      <section className="workspace-heading">
-        <span>Data Intelligence Workspace</span>
-        <h1>
-          Inspect the evidence
-          <br />
-          before the conclusion.
-        </h1>
-        <p>
-          Files are processed in this browser tab. The application does not
-          upload imported dataset contents.
-        </p>
-      </section>
-      <nav className="workflow-rail" aria-label="Data workflow progress">
-        {["Import", "Profile", "Prepare", "Analyze", "Deliver"].map(
-          (label, index) => (
-            <span
-              key={label}
-              className={index + 1 === workflowStep ? "active" : index + 1 < workflowStep ? "done" : ""}
-              aria-current={index + 1 === workflowStep ? "step" : undefined}
-            >
-              <b>{index + 1}</b>{label}
-            </span>
-          ),
-        )}
-      </nav>
+      <WorkspaceTitle kind="data" />
       {guidedDemo && dataset && (
         <section className="guided-notice" aria-live="polite">
           <div>
@@ -248,7 +216,7 @@ export default function DataWorkspace() {
           onSendFinance={setDataset}
         />
       ) : !dataset ? (
-        <section className="import-panel">
+        <section className="import-panel source-layout">
           <div
             className="drop-zone"
             onDragOver={(e) => e.preventDefault()}
@@ -258,10 +226,10 @@ export default function DataWorkspace() {
               if (f) setLargeFile(f);
             }}
           >
-            <span>CSV · XLSX · PARQUET</span>
-            <h2>Drop a dataset here.</h2>
-            <p>Validated here: 236.8 MiB · 5 million rows · 1,000 columns · adaptive local safety limits</p>
-            <button onClick={() => inputRef.current?.click()}>
+            <span>01 / Your data</span>
+            <h2>Open a dataset</h2>
+            <p>Drop a CSV, Excel (.xlsx) or Parquet file here. You can check it before importing.</p>
+            <button className="go" onClick={() => inputRef.current?.click()}>
               Choose a file
             </button>
             <input
@@ -275,8 +243,7 @@ export default function DataWorkspace() {
               hidden
             />
           </div>
-          <p className="method-note">Headers are detected automatically and shown in a preview. Manual header selection is available only as an advanced import option.</p>
-          {sheets.length > 1 && pending && (
+                    {sheets.length > 1 && pending && (
             <div className="sheet-picker">
               <label>
                 Worksheet
@@ -294,39 +261,22 @@ export default function DataWorkspace() {
               </button>
             </div>
           )}
-          <p className="status-line" role="status">
+          <p hidden={!fileState} className="status-line" role="status">
             {fileState}
           </p>
-          <div className="demo-actions">
+          <aside className="samples"><span>Practice</span><h2>Try a sample</h2><p>Explore the tools with synthetic data.</p><div className="demo-actions">
             <button onClick={() => loadDemo("retail")}>
-              Load synthetic retail quality demo
+              Retail sales
             </button>
             <button onClick={() => loadDemo("finance")}>
-              Load synthetic monthly finance demo
+              Monthly finances
             </button>
-          </div>
+          </div></aside>
         </section>
       ) : (
         <>
-          <nav className="workspace-tabs" aria-label="Data workspace sections">
-            {[
-              "overview",
-              "clean",
-              "visualize",
-              "statistics",
-              "sql",
-              "export",
-            ].map((t) => (
-              <button
-                className={tab === t ? "active" : ""}
-                onClick={() => setTab(t)}
-                key={t}
-              >
-                {t}
-              </button>
-            ))}
-          </nav>
-          <section className="dataset-banner">
+          <DataGuide tab={tab} select={setTab} />
+      <section className="dataset-banner">
             <div>
               <span>Active dataset</span>
               <strong>{dataset.name}</strong>
@@ -341,9 +291,9 @@ export default function DataWorkspace() {
                 Undo
               </button>
               <button onClick={reset}>Reset</button>
-              <button onClick={clear}>Clear workspace</button>
+              <button onClick={()=>{if(!history.length||window.confirm("Clear this dataset and its changes? Download a copy first if needed."))clear()}}>Clear workspace</button>
               <button
-                className="primary-action"
+                className="secondary"
                 onClick={() => {
                   location.hash = "#/lab/finance";
                 }}
@@ -352,7 +302,7 @@ export default function DataWorkspace() {
               </button>
             </div>
           </section>
-          <section
+          <details className="filter-drawer"><summary>Filter and sort {filterColumn && filterValue ? "· Filter selected" : ""}</summary><section
             className="analysis-controls"
             aria-label="Filter and sort active data"
           >
@@ -412,7 +362,7 @@ export default function DataWorkspace() {
               </select>
             </label>
             <strong>{analysisRows.length.toLocaleString()} visible rows</strong>
-          </section>
+          </section></details>
           {tab === "overview" && profile && (
             <section className="studio-section">
               <div className="metric-row">

@@ -1,3 +1,4 @@
+import { WorkspaceTitle, FinanceGuide, jump } from "./WorkspaceGuide";
 import { TargetPlanner } from "./StudioInsights";
 import ValuationPanel from "./ValuationPanel";
 import React, { useEffect, useMemo, useState } from "react";
@@ -82,6 +83,7 @@ export default function FinancialWorkspace() {
     variableCostPerUnit: 45,
     fixedCosts: 360000,
   });
+  const [source,setSource]=useState({revenue:"Editable example",unit:"Editable example"});
   const [currency, setCurrency] = useState("USD");
   const [scenarios, setScenarios] = useState(defaults);
   const [years, setYears] = useState(3);
@@ -134,7 +136,9 @@ export default function FinancialWorkspace() {
       variableCosts: sum(map.variable),
       fixedCosts: sum(map.fixed),
     });
+    setSource(s=>({...s,revenue:"Column totals"}));
     setMappingStatus("Baseline built from the mapped column totals.");
+    requestAnimationFrame(()=>jump("figures"));
   };
   const downloadProjection = () =>
     download(
@@ -181,41 +185,19 @@ export default function FinancialWorkspace() {
     download("financial-intelligence-report.html", html, "text/html");
   };
   return (
-    <main className="studio-shell">
+    <main className="studio-shell guided-workspace">
       <header className="studio-topbar">
         <a href="#/lab">Decision Intelligence Studio</a>
         <div>
           <a href="#/lab/data">Data</a>
-          <a href="#/lab/finance" className="active">
+          <a href="#/lab/finance" className="active" aria-current="page">
             Finance
           </a>
           <a href="#/lab/statistics">Stats</a>
           <a href="#/">Portfolio</a>
         </div>
       </header>
-      <section className="workspace-heading">
-        <span>Financial Intelligence Workspace</span>
-        <h1>
-          Change the assumption.
-          <br />
-          See the consequence.
-        </h1>
-        <p>
-          Build a baseline, compare scenarios and test a project with your own assumptions.
-          <button className="val-jump" onClick={()=>{
-            const panel=document.getElementById("valuation");
-            panel?.focus({preventScroll:true});
-            panel?.scrollIntoView({block:"start"});
-          }}>Cash flow, DCF & risk</button>
-        </p>
-      </section>
-      <nav className="workflow-rail finance-rail" aria-label="Financial workflow progress">
-        {["Connect", "Baseline", "Scenarios", "Sensitivity", "Deliver"].map((label, index) => (
-          <span key={label} className={index === 0 && dataset ? "done" : index === 1 ? "active" : ""}>
-            <b>{index + 1}</b>{label}
-          </span>
-        ))}
-      </nav>
+      <WorkspaceTitle kind="finance" />
       {guidedDemo && dataset && (
         <section className="guided-notice">
           <div>
@@ -228,16 +210,17 @@ export default function FinancialWorkspace() {
           </div>
         </section>
       )}
-      <nav className="mode-switch">
+      <FinanceGuide/>
+      <nav id="baseline" tabIndex={-1} className="mode-switch" aria-label="Input method">
         <button
           className={mode === "revenue" ? "active" : ""}
-          onClick={() => setMode("revenue")}
+          aria-pressed={mode==="revenue"} onClick={() => setMode("revenue")}
         >
-          Revenue and cost
+          Revenue & costs
         </button>
         <button
           className={mode === "unit" ? "active" : ""}
-          onClick={() => setMode("unit")}
+          aria-pressed={mode==="unit"} onClick={() => setMode("unit")}
         >
           Unit economics
         </button>
@@ -259,8 +242,7 @@ export default function FinancialWorkspace() {
             <span>Connected dataset</span>
             <strong>{dataset.name}</strong>
             <p>
-              Map columns explicitly. No financial meaning is assumed
-              automatically.
+              Select three columns to replace the revenue and cost figures below, or enter your own amounts.
             </p>
             <small role="status">{mappingStatus}</small>
           </div>
@@ -282,18 +264,20 @@ export default function FinancialWorkspace() {
             disabled={!map.revenue || !map.variable || !map.fixed}
             onClick={applyMapping}
           >
-            Build baseline from mapped sums
+            Use column totals
           </button>
         </section>
       )}
-      <section className="finance-inputs">
+      <section className="finance-inputs" onChange={()=>setSource(s=>({...s,[mode]:"Your inputs"}))} tabIndex={-1} id="figures">
         <div>
-          <span>Baseline inputs</span>
+          <span>{"Starting figures · "+source[mode]}</span>
           <h2>
             {mode === "revenue"
               ? "Revenue and cost model"
               : "Unit economics model"}
           </h2>
+          <p>Use figures from one period. Results update as you type.</p>
+          <button className="go" onClick={()=>jump("profit")}>View profit</button>
         </div>
         <div className="control-grid">
           {mode === "revenue" ? (
@@ -387,7 +371,8 @@ export default function FinancialWorkspace() {
           )}
         </div>
       </section>
-      <section className="studio-section">
+      <section tabIndex={-1} id="profit" className="studio-section">
+        <div className="section-heading"><span>Based on your inputs</span><h2>Profit breakdown</h2></div>
         <div className="metric-row">
           <div>
             <span>Revenue</span>
@@ -430,7 +415,7 @@ export default function FinancialWorkspace() {
         )}
       </section>
       <TargetPlanner input={input} currency={currency} />
-      <section className="studio-section">
+      <section tabIndex={-1} id="scenarios" className="studio-section">
         <div className="section-heading">
           <span>Scenario simulator</span>
           <h2>Compare assumptions side by side.</h2>
@@ -506,7 +491,7 @@ export default function FinancialWorkspace() {
         </div>
         <button onClick={exportScenarios}>Export scenario comparison</button>
       </section>
-      <section className="studio-section">
+      <section tabIndex={-1} id="projection" className="studio-section">
         <div className="section-heading">
           <span>Multi-year projection</span>
           <h2>Compounded assumptions, one to five years.</h2>
@@ -554,7 +539,7 @@ export default function FinancialWorkspace() {
           Export projection table
         </button>
       </section>
-      <section className="studio-section">
+      <section tabIndex={-1} id="sensitivity" className="studio-section">
         <div className="section-heading">
           <span>Two-variable sensitivity</span>
           <h2>
@@ -602,7 +587,7 @@ export default function FinancialWorkspace() {
         </p>
       </section>
       <ValuationPanel input={input} scenarios={scenarios} active={active} setActive={setActive} years={years} setYears={setYears} currency={currency}/>
-      <section className="studio-section export-grid">
+      <section tabIndex={-1} id="downloads" className="studio-section export-grid">
         <div className="section-heading export-heading">
           <span>Decision pack</span>
           <h2>Exports ready for review and presentation.</h2>
@@ -612,9 +597,9 @@ export default function FinancialWorkspace() {
           </p>
         </div>
         <button className="primary-action" onClick={report}>
-          Download operating report
+          Download printable report (HTML)
         </button>
-        <button onClick={report}>Download printable HTML report</button>
+
         <button onClick={exportScenarios}>Download scenario CSV</button>
         <button onClick={downloadProjection}>Download projection CSV</button>
         <button onClick={downloadSensitivity}>Download sensitivity CSV</button>
