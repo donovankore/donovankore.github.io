@@ -1,7 +1,7 @@
 export type CellValue=string|number|boolean|Date|null;
 export type ColumnType='number'|'text'|'boolean'|'date'|'mixed'|'empty';
 export type DataRow=Record<string,CellValue>;
-export type StudioDataset={name:string;columns:string[];rows:DataRow[];originalRows:DataRow[];fileSize:number;sheetName?:string};
+export type StudioDataset={name:string;columns:string[];rows:DataRow[];originalRows:DataRow[];fileSize:number;sheetName?:string;financialMap?:{revenue:string;variable:string;fixed:string}};
 export type NumericStats={count:number;sum:number;mean:number;median:number;min:number;max:number;range:number;variance:number;standardDeviation:number;q1:number;q3:number;iqr:number};
 export type ColumnProfile={name:string;type:ColumnType;missing:number;unique:number;numeric?:NumericStats;topValues?:Array<{value:string;count:number}>;earliest?:string;latest?:string;invalidDates?:number};
 export type DatasetProfile={rows:number;columns:number;missing:number;duplicates:number;completeness:number;columnProfiles:ColumnProfile[]};

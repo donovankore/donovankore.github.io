@@ -27,7 +27,7 @@ self.onmessage = async (event: MessageEvent) => {
   if (message?.type === "inspect") {
     try {
       self.postMessage({ type: "progress", stage: "Decompressing and inspecting workbook", percent: 8 });
-      workbook = (await readWorkbook(message.file)) as WorkbookSheet[];
+      workbook = (await readWorkbook(message.file, { trim: false })) as WorkbookSheet[];
       const sheets = workbook.map(({ sheet, data }) => {
         const headerRow = detectHeaderRow(data);
         return {

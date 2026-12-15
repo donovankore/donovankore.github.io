@@ -35,6 +35,9 @@ export const suggestFinancialMap = (
   dataset: StudioDataset,
 ): FinancialColumnMap => {
   const numeric = numericColumns(dataset);
+  const selected = dataset.financialMap;
+  if (selected && mappingIsComplete(selected) &&
+      Object.values(selected).every(c => numeric.includes(c))) return selected;
   const choose = (phrases: string[], excluded: string[] = []) =>
     numeric
       .filter((column) => !excluded.includes(column))
@@ -79,4 +82,5 @@ export const suggestFinancialMap = (
 };
 
 export const mappingIsComplete = (map: FinancialColumnMap) =>
-  Boolean(map.revenue && map.variable && map.fixed);
+  Boolean(map.revenue && map.variable && map.fixed) &&
+  new Set([map.revenue, map.variable, map.fixed]).size === 3;

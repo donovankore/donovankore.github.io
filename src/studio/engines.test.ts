@@ -161,3 +161,10 @@ test("financial handoff suggests only evidence-backed column mappings", () => {
   assert.deepEqual(ambiguous, { revenue: "", variable: "", fixed: "" });
   assert.equal(mappingIsComplete(ambiguous), false);
 });
+
+test("financial mapping respects explicit choices and prevents double counting", () => {
+  const d = parseCsv("Sales,Fuel,Other\n100,12,60");
+  const selected = { revenue: "Sales", variable: "Fuel", fixed: "Other" };
+  assert.deepEqual(suggestFinancialMap({...d, financialMap: selected}), selected);
+  assert.equal(mappingIsComplete({...selected, fixed: "Fuel"}), false);
+});

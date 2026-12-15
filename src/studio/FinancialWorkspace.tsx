@@ -127,7 +127,7 @@ export default function FinancialWorkspace() {
       ),
     );
   const applyMapping = () => {
-    if (!dataset || !map.revenue || !map.variable || !map.fixed) return;
+    if (!dataset || !mappingIsComplete(map)) return;
     const sum = (col: string) =>
       dataset.rows.reduce((s, r) => s + (Number(r[col]) || 0), 0);
     setMode("revenue");
@@ -244,14 +244,14 @@ export default function FinancialWorkspace() {
             <p>
               Select three columns to replace the revenue and cost figures below, or enter your own amounts.
             </p>
-            <small role="status">{mappingStatus}</small>
+            <small role="status">{map.revenue && map.variable && map.fixed && !mappingIsComplete(map) ? "Choose a different column for each amount." : mappingStatus}</small>
           </div>
           {(["revenue", "variable", "fixed"] as const).map((k) => (
             <label key={k}>
               {k}
               <select
                 value={map[k]}
-                onChange={(e) => setMap({ ...map, [k]: e.target.value })}
+                onChange={(e) => { setMap({ ...map, [k]: e.target.value }); setMappingStatus("Review the columns, then use their totals."); }}
               >
                 <option value="">Select column</option>
                 {financialColumns.map((c) => (
@@ -261,7 +261,7 @@ export default function FinancialWorkspace() {
             </label>
           ))}
           <button
-            disabled={!map.revenue || !map.variable || !map.fixed}
+            disabled={!mappingIsComplete(map)}
             onClick={applyMapping}
           >
             Use column totals
