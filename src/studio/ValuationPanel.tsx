@@ -127,7 +127,7 @@ export default function ValuationPanel({
   return (
     <section id="valuation" tabIndex={-1} className="studio-section valuation">
       <div className="section-heading">
-        <span>Financial Intelligence · 2.0 preview</span>
+        <span>Financial Intelligence · 2.0</span>
         <h2>What are future cash flows worth today?</h2>
         <p>
           Start with the annual baseline above. Changing the scenario or horizon

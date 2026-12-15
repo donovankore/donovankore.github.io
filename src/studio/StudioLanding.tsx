@@ -54,7 +54,7 @@ export default function StudioLanding() {
         <a className="studio-wordmark" href="#/">
           Donovan Kore
         </a>
-        <span>2.0 · Preview</span>
+        <span>2.0</span>
         <h1>
           DECISION
           <br />
