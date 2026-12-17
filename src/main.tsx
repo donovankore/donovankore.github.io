@@ -17,6 +17,8 @@ import "./studio/studio.css";
 import "./premium.css";
 import "./studio/preview.css";
 import "./studio/guide.css";
+import { Desk } from "./parledger/Desk";
+import { initial, compact } from "./parledger/ledger";
 const Statistics = lazy(() => import("./studio/Statistics"));
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +32,7 @@ type Project = {
   discipline: string;
   year: string;
   variant:
+    | "parledger"
     | "consumer"
     | "brvm"
     | "bank"
@@ -157,8 +160,33 @@ const projects: Project[] = [
     repo: "https://github.com/donovankore/consumer-financial-stress-monitor",
   },
   {
-    slug: "brvm-market-intelligence",
+    slug: "parledger",
     index: "02",
+    title: "ParLedger",
+    shortTitle: "ParLedger",
+    discipline: "Loan operations · Position reconciliation",
+    year: "2026 · Synthetic",
+    variant: "parledger",
+    image: "./assets/parledger.webp",
+    alt: "An amber layer slips out of alignment between stacked sheets of green glass",
+    question: "Both books agree. Can you sign off?",
+    summary: "Rebuild settled loan positions, trace offsetting breaks and hand off a late trade.",
+    metrics: [
+      { value: compact(initial.gross), label: "gross principal gap" },
+      { value: String(initial.open), label: "initial breaks" },
+      { value: String(initial.late.length), label: "overdue trade" },
+    ],
+    sources: ["Synthetic loan records"],
+    methodology: ["Three-way reconciliation"],
+    findings: projectDetails.get("parledger")!.results,
+    limitations: projectDetails.get("parledger")!.limitations,
+    technologies: "TypeScript · React · Node.js tests · CSV",
+    repo: "https://github.com/donovankore/donovankore.github.io/tree/main/src/parledger",
+    status: "Synthetic training case",
+  },
+  {
+    slug: "brvm-market-intelligence",
+    index: "03",
     title: "BRVM Market Intelligence",
     shortTitle: "BRVM",
     discipline: "Investment research · Market analytics",
@@ -206,7 +234,7 @@ const projects: Project[] = [
   },
   {
     slug: "bank-financial-health",
-    index: "03",
+    index: "04",
     title: "Bank Financial Health Intelligence",
     shortTitle: "Bank Health",
     discipline: "Risk analytics · Machine learning",
@@ -247,7 +275,7 @@ const projects: Project[] = [
   },
   {
     slug: "airline-strategic-finance",
-    index: "04",
+    index: "05",
     title: "Airline Strategic Finance & Operations Intelligence",
     shortTitle: "Airline Strategy",
     discipline: "Strategic finance · Operations",
@@ -295,7 +323,7 @@ const projects: Project[] = [
   },
   {
     slug: "sba-lending-strategy",
-    index: "05",
+    index: "06",
     title: "SBA 7(a) Lending Market Strategy",
     shortTitle: "SBA 7(a)",
     discipline: "Market strategy · Portfolio analytics",
@@ -337,7 +365,7 @@ const projects: Project[] = [
   },
   {
     slug: "supply-chain-control-tower",
-    index: "06",
+    index: "07",
     title: "Supply Chain Profitability Control Tower",
     shortTitle: "Supply Chain",
     discipline: "Operations · Profitability analytics",
@@ -381,7 +409,7 @@ const projects: Project[] = [
   },
   {
     slug: "pricing-margin-intelligence",
-    index: "07",
+    index: "08",
     title: "Pricing & Margin Intelligence",
     shortTitle: "Pricing & Margin",
     discipline: "Commercial strategy · Revenue analytics",
@@ -431,7 +459,7 @@ const projects: Project[] = [
   },
   {
     slug: "fpa-saas-forecast",
-    index: "08",
+    index: "09",
     title: "FP&A SaaS Budget, Forecast & Variance",
     shortTitle: "FP&A SaaS",
     discipline: "FP&A · Driver-based planning",
@@ -472,7 +500,7 @@ const projects: Project[] = [
   },
   {
     slug: "amazon-sales-analysis",
-    index: "09",
+    index: "10",
     title: "Amazon Sales Analysis",
     shortTitle: "Sales Analysis",
     discipline: "Commercial analytics · Excel",
@@ -514,7 +542,7 @@ const projects: Project[] = [
   },
   {
     slug: "kova-event-platform",
-    index: "10",
+    index: "11",
     title: "KOVA Event Discovery & Ticketing",
     shortTitle: "KOVA",
     discipline: "Product design · Front-end development",
@@ -603,7 +631,7 @@ const capabilityGroups = [
       "Connect operational variation to cost, service and resource-allocation decisions.",
     methods:
       "Control towers · profitability · operating drivers · scenario design",
-    projects: ["supply-chain-control-tower", "airline-strategic-finance"],
+    projects: ["parledger", "supply-chain-control-tower", "airline-strategic-finance"],
   },
   {
     name: "Commercial & product analytics",
@@ -625,6 +653,7 @@ function projectBriefPath(project: Project) {
 
 function studioRouteFor(project: Project) {
   const financeProjects = new Set([
+    "parledger",
     "fpa-saas-forecast",
     "airline-strategic-finance",
     "sba-lending-strategy",
@@ -970,7 +999,9 @@ function MobileScrollNavigator() {
         );
         const nextProgress = available ? Math.min(1, scrollY / available) : 0;
         setProgress(nextProgress);
-        setVisible(scrollY > 48 && available > innerHeight * 0.35);
+        const desk = document.getElementById("desk")?.getBoundingClientRect();
+        const overDesk = desk && desk.top < innerHeight && desk.bottom > 0;
+        setVisible(!overDesk && scrollY > 48 && available > innerHeight * 0.35);
         setAtEnd(
           available > 0 &&
             available - scrollY < Math.min(220, innerHeight * 0.28),
@@ -1150,6 +1181,7 @@ function useHomeMotion(root: React.RefObject<HTMLElement | null>) {
 }
 
 function EditorialScene({ project }: { project: Project }) {
+  if (project.variant === "parledger") return <ParCover project={project} />;
   if (project.variant === "consumer")
     return (
       <section className="project-scene scene-consumer">
@@ -1417,7 +1449,7 @@ function MoreWork() {
           />
         </a>
         <div className="more-pricing-copy">
-          <span>07 · Commercial strategy</span>
+          <span>08 · Commercial strategy</span>
           <h3>
             PRICING
             <br />
@@ -1446,7 +1478,7 @@ function MoreWork() {
       </article>
       <article className="more-fpa">
         <div>
-          <span>08 · FP&A</span>
+          <span>09 · FP&A</span>
           <h3>$440K</h3>
           <p>
             Revenue gap traced through customers, churn, pricing, margin,
@@ -1477,7 +1509,7 @@ function MoreWork() {
           />
         </a>
         <div>
-          <span>09 · Commercial analytics</span>
+          <span>10 · Commercial analytics</span>
           <h3>
             50K+
             <br />
@@ -1511,7 +1543,7 @@ function MoreWork() {
           />
         </a>
         <div>
-          <span>10 · Active product</span>
+          <span>11 · Active product</span>
           <h3>KOVA</h3>
           <p>Event discovery, culture and creator publishing for Abidjan.</p>
           <a className="project-cta" href="#/work/kova-event-platform">
@@ -1552,7 +1584,7 @@ function Home() {
         </h2>
         <a className="index-link" href="#/work">Browse all projects</a>
       </section>
-      {projects.slice(0, 6).map((p) => (
+      {projects.slice(0, 7).map((p) => (
         <EditorialScene key={p.slug} project={p} />
       ))}
       <MoreWork />
@@ -1953,6 +1985,20 @@ function CaseProgress() {
   );
 }
 
+function ParCover({project,run}:{project:Project;run?:()=>void}) {
+ const Title=run?"h1":"h2";
+ return <section id={run?"overview":undefined} className={run?"pl-cover":"pl-cover project-scene"}>
+  <div className="scene-photo"><img src={project.image} alt={project.alt} loading={run?"eager":"lazy"} /></div>
+  <div className="pl-copy">
+    <span className="pl-tag">{project.index}　/　Loan operations　·　Synthetic</span>
+    <Title>{run?project.title:<a href="#/work/parledger">{project.title}</a>}</Title>
+    <p>Both totals agree.<br/> <em>{compact(initial.gross)} in gaps.</em></p>
+    <div>{project.summary}</div>
+    {run?<button className="pl-primary" onClick={run}>Run the reconciliation</button>:<a className="pl-primary" href="#/work/parledger">Explore case study</a>}
+  </div>
+ </section>
+}
+
 function CaseStudy({ project }: { project: Project }) {
   useEffect(() => {
     document.title = `${project.title} — Donovan Kore`;
@@ -1976,7 +2022,7 @@ function CaseStudy({ project }: { project: Project }) {
   return (
     <main className={`case-page case-${project.variant}`}>
       <CaseProgress />
-      <header className="case-hero-v2" id="overview">
+      {project.variant === "parledger" ? <><ParCover project={project} run={()=>jump("desk")}/><Desk /></> : <header className="case-hero-v2" id="overview">
         <div className="case-kicker">
           <span>{project.index}</span>
           <p>
@@ -2016,10 +2062,11 @@ function CaseStudy({ project }: { project: Project }) {
           </a>
           {project.status && <span>{project.status}</span>}
         </div>
-      </header>
+      </header>}
       <nav className="case-toc" aria-label="Case study sections">
         {[
           ["Overview", "overview"],
+          ...(project.variant === "parledger" ? [["Demo", "desk"]] : []),
           ["Snapshot", "snapshot"],
           ["Context", "context"],
           ["Data", "data"],
@@ -2034,6 +2081,7 @@ function CaseStudy({ project }: { project: Project }) {
           </button>
         ))}
       </nav>
+      {project.variant !== "parledger" && <>
       <section className="case-thesis">
         <span>Case-study overview</span>
         <h2>{project.summary}</h2>
@@ -2047,6 +2095,7 @@ function CaseStudy({ project }: { project: Project }) {
           </div>
         ))}
       </section>
+      </>}
       <ExecutiveSnapshot project={project} detail={detail} />
       <CaseSection
         id="context"
@@ -2076,6 +2125,7 @@ function CaseStudy({ project }: { project: Project }) {
         title="How the analysis works."
         items={detail.methodology}
       />
+      {project.variant !== "parledger" && <>
       <section className="case-evidence">
         <div>
           <span>Interactive evidence</span>
@@ -2107,6 +2157,7 @@ function CaseStudy({ project }: { project: Project }) {
           </figure>
         ))}
       </section>
+      </>}
       <CaseSection
         id="results"
         label="Results"
@@ -2233,6 +2284,7 @@ function Capabilities() {
 function RecruiterView() {
   const featuredSlugs = [
     "consumer-financial-stress",
+    "parledger",
     "bank-financial-health",
     "sba-lending-strategy",
     "supply-chain-control-tower",
@@ -2270,7 +2322,7 @@ function RecruiterView() {
       </header>
       <section className="recruiter-proof" aria-label="Portfolio proof points">
         {[
-          ["09", "public projects"],
+          [String(projects.length), "portfolio projects"],
           ["167,128", "bank records modeled"],
           ["178,461", "SBA loans analyzed"],
           ["0.735", "out-of-time ROC-AUC"],
@@ -2299,7 +2351,7 @@ function RecruiterView() {
       <section className="recruiter-projects">
         <header>
           <span>Selected evidence</span>
-          <h2>Four projects. Four different decision contexts.</h2>
+          <h2>Five projects. Five different decision contexts.</h2>
         </header>
         <div className="recruiter-project-grid">
           {featured.map((project) => (

@@ -87,6 +87,77 @@
     ]
   },
   {
+    "slug": "parledger",
+    "repository": "donovankore/donovankore.github.io",
+    "sourceRef": "61fcb6855f251034eb01d00bb1bc472e8045cf90",
+    "categories": [
+      "Financial analytics",
+      "Loan operations",
+      "Operations research"
+    ],
+    "keywords": [
+      "trade blotter",
+      "loan settlement",
+      "private credit",
+      "position reconciliation",
+      "paydowns",
+      "fundings",
+      "borrows",
+      "rollovers",
+      "cash",
+      "exceptions"
+    ],
+    "context": [
+      "At the daily cutoff, can loan operations sign off the settled positions? The administrator file and the internal book show the same total. Accepting that total would miss a premature sale and two missing entries.",
+      "I built a replay of one close. An analyst can trace a facility to its trade and agent notice, identify the affected record, then apply a simulated approved correction. Settlement follow-up stays separate."
+    ],
+    "data": [
+      "Six fictional USD facilities, four trades, six agent notices and two closing files for December 15, 2026. The starting balances are the prior close. Each facility represents one tranche.",
+      "The blotter carries trade ID, side, par, counterparty, booking date, target date and confirmed settlement date. Agent notices supply principal movements, cash received and the next reset."
+    ],
+    "architecture": [
+      "Prior close",
+      "Trade blotter",
+      "Agent notices",
+      "Rebuilt positions",
+      "Three-way checks",
+      "Exception handoff"
+    ],
+    "methodology": [
+      "Rebuild settled principal from opening par plus settled buys, less settled sales, plus funded draws and less paydowns. A borrowing is a draw viewed from the borrower’s side. Each cash advance appears once.",
+      "Compare the internal book and administrator file separately against the rebuilt principal, interest received and next reset date. A full rollover preserves principal. Interest is cash and stays outside the par balance.",
+      "Calculate net gap as the sum of book less administrator. Gross gap sums the absolute differences per facility. Both can miss an error shared by the two files, which is why the third record matters."
+    ],
+    "results": [
+      "The internal and administrator files both start at $18.65M. Rebuilding from the events yields $19.40M. Mesa (+$1M), Harbor (−$750K) and Birch (−$250K) cancel in aggregate but produce a $2M gross difference. This measures discrepancies, not a loss.",
+      "Cedar has $225 of interest in suspense. Summit carries a stale reset date. Replaying the five corrections brings all three principal totals to $19.40M and clears all five breaks. T202 remains overdue."
+    ],
+    "validation": [
+      "Automated tests cover settlement timing, a clean position, offsetting errors, a shared error, cash versus principal, rollover dates and correction replay. The original snapshots remain unchanged.",
+      "Repeat a correction to test idempotence. A correction without supporting evidence cannot be entered through the interface. The CSV preserves before and after values and identifies outstanding trades."
+    ],
+    "implications": [
+      "Confirm deliveries with the counterparty before reducing settled par. Request revised files from the administrator for missing movements and give the next shift an owner and a follow-up action."
+    ],
+    "limitations": [
+      "Independent simulation with synthetic data. No employer data, affiliation, live systems or ClearPar integration. Evidence and approvals are scripted examples. Nothing is posted or sent.",
+      "One date, one currency and full settlements only. Interest is compared against a receipt, not independently accrued. The exercise assumes valid, unique source IDs and a complete opening file. Partial settlements, fees, delayed compensation and holiday calendars are outside scope."
+    ],
+    "gallery": [],
+    "resources": [
+      {
+        "label": "Inspect inputs and calculation rules",
+        "href": "https://github.com/donovankore/donovankore.github.io/blob/main/src/parledger/ledger.ts",
+        "type": "GitHub · TypeScript"
+      },
+      {
+        "label": "Read the control tests",
+        "href": "https://github.com/donovankore/donovankore.github.io/blob/main/src/parledger/ledger.test.ts",
+        "type": "GitHub · Tests"
+      }
+    ]
+  },
+  {
     "slug": "brvm-market-intelligence",
     "repository": "donovankore/brvm-market-intelligence",
     "sourceRef": "c66d4c3ee4b586c22e83f68e6d8d75cd89f291cb",

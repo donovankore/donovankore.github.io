@@ -21,3 +21,5 @@ The Airline, FP&A, Bank review-queue, BRVM validation, SBA overview and Supply C
 `public/assets/pricing-margin-art.png` was generated specifically for the Pricing & Margin Intelligence case study with OpenAI image generation. It is a text-free editorial abstraction and does not depict a real organization, person or measured result. `public/assets/pricing-dashboard.png` is an original screenshot of the deterministic project dashboard.
 
 No image implies endorsement, employment, or affiliation. Source photographs were downloaded locally for stability and performance.
+
+`public/assets/parledger.webp` is an original conceptual illustration generated with OpenAI ImageGen for this synthetic case study. It depicts layers of glass, with no real records or third-party branding.
